@@ -184,7 +184,7 @@ final class AppModel: ObservableObject {
 
     func setDayStart(_ dayStart: DayStart) -> SaveOutcome {
         var rules = draft
-        rules.dayStart = dayStart
+        rules.dayStart = dayStart.clamped
         return save(rules)
     }
 

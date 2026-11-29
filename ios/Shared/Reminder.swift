@@ -35,13 +35,13 @@ enum Reminder: String, CaseIterable {
         }
     }
 
-    static func events(for group: LimitGroup, settings: ReminderSettings) -> [DeviceActivityEvent.Name: DeviceActivityEvent] {
-        var events: [DeviceActivityEvent.Name: DeviceActivityEvent] = [:]
+    static func plan(limit: Int, settings: ReminderSettings, alreadyUsed: Int = 0) -> [String: Int] {
+        var plan: [String: Int] = [:]
         for reminder in allCases {
-            guard let minutes = reminder.minutesUsed(of: group.minutes, settings: settings) else { continue }
-            events[reminder.eventName] = group.event(after: minutes)
+            guard let minutes = reminder.minutesUsed(of: limit, settings: settings), minutes > alreadyUsed else { continue }
+            plan[reminder.rawValue] = minutes - alreadyUsed
         }
-        return events
+        return plan
     }
 
     static func requestPermission(then done: @escaping @MainActor @Sendable () -> Void = {}) {

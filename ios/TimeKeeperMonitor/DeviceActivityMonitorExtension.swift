@@ -8,13 +8,16 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         super.intervalDidStart(for: activity)
         Engine.closePassIfDue()
         guard let id = LimitGroup.id(from: activity) else { return }
-        if !SharedStorage.isShieldedToday(id) {
+        if SharedStorage.isShieldedToday(id) {
+            reapply(id)
+        } else {
             Shield.clear(id)
             if SharedStorage.activePass?.groupID == id {
                 PassReminder.cancel()
                 Engine.closePass(of: id)
             }
         }
+        armNight(id)
     }
 
     override func intervalWillEndWarning(for activity: DeviceActivityName) {
@@ -25,23 +28,49 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     override func intervalDidEnd(for activity: DeviceActivityName) {
         super.intervalDidEnd(for: activity)
         closePass(for: activity)
+        guard !SharedStorage.suspended, let id = LimitGroup.id(from: activity) else { return }
+        let rules = SharedStorage.load().active
+        guard let group = rules.groups.first(where: { $0.id == id }) else { return }
+        Engine.arm(group, rules: rules)
     }
 
     override func eventDidReachThreshold(_ event: DeviceActivityEvent.Name, activity: DeviceActivityName) {
         super.eventDidReachThreshold(event, activity: activity)
         if closePass(for: activity) { return }
-        guard !SharedStorage.suspended,
-              let id = LimitGroup.id(from: activity),
-              let group = SharedStorage.load().active.groups.first(where: { $0.id == id }) else { return }
-        if let reminder = Reminder(rawValue: event.rawValue) {
+        guard !SharedStorage.suspended, let signal = LimitSignal(event) else { return }
+        let night = Night.groupID(from: activity)
+        guard let id = LimitGroup.id(from: activity) ?? night else { return }
+        let rules = SharedStorage.load().active
+        guard let group = rules.groups.first(where: { $0.id == id }) else { return }
+        let today = SharedStorage.todayKey()
+        if night != nil, SharedStorage.night(id)?.day != today { return }
+
+        switch signal {
+        case .reminder(let reminder):
             let settings = SharedStorage.reminderSettings
             if reminder.minutesUsed(of: group.minutes, settings: settings) != nil && !SharedStorage.isShieldedToday(id) && SharedStorage.claimReminderToday(reminder.rawValue, for: id) {
                 reminder.post(for: group, settings: settings)
             }
-            return
+        case .used(let minutes):
+            SharedStorage.recordUsage(minutes, for: id, day: today)
+            Night.arm(group, rules: rules)
+        case .limit:
+            SharedStorage.markShieldedToday(id)
+            if SharedStorage.activePass?.groupID != id { Shield.apply(group) }
         }
-        SharedStorage.markShieldedToday(id)
-        if SharedStorage.activePass?.groupID != id { Shield.apply(group) }
+    }
+
+    private func reapply(_ id: UUID) {
+        guard !SharedStorage.suspended, SharedStorage.activePass?.groupID != id,
+              let group = SharedStorage.load().active.groups.first(where: { $0.id == id }) else { return }
+        Shield.apply(group)
+    }
+
+    private func armNight(_ id: UUID) {
+        guard !SharedStorage.suspended else { return }
+        let rules = SharedStorage.load().active
+        guard let group = rules.groups.first(where: { $0.id == id }) else { return }
+        Night.arm(group, rules: rules)
     }
 
     @discardableResult

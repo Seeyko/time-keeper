@@ -17,6 +17,12 @@ enum Policy {
     static let passClockTolerance: TimeInterval = 2 * 60
     static let passZoneQuarantine: TimeInterval = 24 * 60 * 60
     static let passMonitorWindow: TimeInterval = 15 * 60
+    static let minimumInterval: TimeInterval = 15 * 60
+    static let thresholdBackups = [1, 3, 10, 30]
+    static let checkpointCount = 20
+    static let clockTolerance: TimeInterval = 5 * 60
+    static let rearmMargin: TimeInterval = 5 * 60
+    static let latestDayStart = DayStart(hour: 23, minute: 30)
 }
 
 struct DayStart: Codable, Equatable, Sendable {
@@ -27,9 +33,12 @@ struct DayStart: Codable, Equatable, Sendable {
 
     var intervalStart: DateComponents { DateComponents(hour: hour, minute: minute, second: 0) }
 
-    var intervalEnd: DateComponents {
-        let end = (hour * 3600 + minute * 60 + 24 * 3600 - 1) % (24 * 3600)
-        return DateComponents(hour: end / 3600, minute: (end % 3600) / 60, second: end % 60)
+    var intervalEnd: DateComponents { DateComponents(hour: 23, minute: 59, second: 59) }
+
+    var spansMidnight: Bool { hour != 0 || minute != 0 }
+
+    var clamped: DayStart {
+        secondsFromMidnight > Policy.latestDayStart.secondsFromMidnight ? Policy.latestDayStart : self
     }
 
     func dayKey(for date: Date, calendar: Calendar = .current) -> String {
@@ -62,6 +71,30 @@ struct LimitGroup: Codable, Identifiable {
         selection.applicationTokens.count + selection.categoryTokens.count + selection.webDomainTokens.count
     }
     var isEmpty: Bool { itemCount == 0 }
+
+    static let limitPrefix = "threshold"
+    static let checkpointPrefix = "used."
+
+    static func thresholdPlan(remaining: Int) -> [String: Int] {
+        var plan = [eventName.rawValue: remaining]
+        for extra in Policy.thresholdBackups { plan["\(limitPrefix).\(extra)"] = remaining + extra }
+        return plan
+    }
+
+    static func checkpointPlan(minutes: Int) -> [String: Int] {
+        let step = max(5, Int((Double(minutes) / Double(Policy.checkpointCount) / 5).rounded(.up)) * 5)
+        var plan: [String: Int] = [:]
+        for used in stride(from: step, to: minutes, by: step) { plan[checkpointPrefix + String(used)] = used }
+        return plan
+    }
+
+    func events(_ plan: [String: Int]) -> [DeviceActivityEvent.Name: DeviceActivityEvent] {
+        var events: [DeviceActivityEvent.Name: DeviceActivityEvent] = [:]
+        for (name, minutes) in plan where minutes > 0 {
+            events[DeviceActivityEvent.Name(rawValue: name)] = event(after: minutes)
+        }
+        return events
+    }
 
     func event(after minutes: Int) -> DeviceActivityEvent {
         DeviceActivityEvent(

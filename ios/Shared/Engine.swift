@@ -79,6 +79,9 @@ enum Engine {
         for activity in center.activities where LimitGroup.id(from: activity) != nil && !monitored.contains(activity) {
             center.stopMonitoring([activity])
         }
+        for activity in center.activities {
+            if let id = Night.groupID(from: activity), !currentIDs.contains(id) { center.stopMonitoring([activity]) }
+        }
         for id in SharedStorage.knownGroupIDs where !currentIDs.contains(id) {
             Shield.clear(id)
             SharedStorage.forget(id)
@@ -90,32 +93,9 @@ enum Engine {
         }
         let openID = SharedStorage.activePass?.groupID
 
-        let reminders = SharedStorage.reminderSettings
-        let schedule = DeviceActivitySchedule(
-            intervalStart: rules.dayStart.intervalStart,
-            intervalEnd: rules.dayStart.intervalEnd,
-            repeats: true
-        )
         for group in rules.groups {
             if SharedStorage.isShieldedToday(group.id), group.id != openID { Shield.apply(group) }
-
-            guard !group.isEmpty else {
-                SharedStorage.setFingerprint(nil, for: group.id)
-                continue
-            }
-            let fp = fingerprint(group, dayStart: rules.dayStart, reminders: reminders)
-            if center.activities.contains(group.activityName), SharedStorage.fingerprint(group.id) == fp {
-                continue
-            }
-            var events = Reminder.events(for: group, settings: reminders)
-            events[LimitGroup.eventName] = group.event(after: group.minutes)
-            center.stopMonitoring([group.activityName])
-            do {
-                try center.startMonitoring(group.activityName, during: schedule, events: events)
-                SharedStorage.setFingerprint(fp, for: group.id)
-            } catch {
-                NSLog("TimeKeeper startMonitoring \(group.name): \(error)")
-            }
+            arm(group, rules: rules, center: center, daily: true)
         }
 
         let domains = ManagedSettingsStore(named: ManagedSettingsStore.Name(rawValue: "domains"))
@@ -127,7 +107,7 @@ enum Engine {
     }
 
     private static func suspend(_ center: DeviceActivityCenter) {
-        center.stopMonitoring(center.activities.filter { LimitGroup.id(from: $0) != nil || ActivePass.groupID(from: $0) != nil })
+        center.stopMonitoring(center.activities.filter { LimitGroup.id(from: $0) != nil || Night.groupID(from: $0) != nil || ActivePass.groupID(from: $0) != nil })
         if SharedStorage.activePass != nil {
             SharedStorage.activePass = nil
             PassReminder.cancel()
@@ -135,6 +115,7 @@ enum Engine {
         for id in SharedStorage.knownGroupIDs {
             Shield.clear(id)
             SharedStorage.setFingerprint(nil, for: id)
+            SharedStorage.setNight(nil, for: id)
         }
         ManagedSettingsStore(named: ManagedSettingsStore.Name(rawValue: "domains")).clearAllSettings()
         ManagedSettingsStore(named: ManagedSettingsStore.Name(rawValue: "global")).clearAllSettings()
@@ -228,8 +209,47 @@ enum Engine {
         Set(filteredDomainNames(base).map { WebDomain(domain: $0) })
     }
 
-    private static func fingerprint(_ group: LimitGroup, dayStart: DayStart, reminders: ReminderSettings) -> String {
-        let data = (try? JSONEncoder().encode(group.selection)) ?? Data()
-        return "\(reminders.fingerprint)|\(dayStart.label)|\(group.minutes)|\(data.base64EncodedString())"
+    static func arm(_ group: LimitGroup, rules: Rules, center: DeviceActivityCenter = DeviceActivityCenter(), daily: Bool = false, now: Date = Date()) {
+        guard !group.isEmpty else {
+            center.stopMonitoring([group.activityName])
+            SharedStorage.setFingerprint(nil, for: group.id)
+            Night.arm(group, rules: rules, center: center, now: now)
+            return
+        }
+        let reminders = SharedStorage.reminderSettings
+        let base = "v2|\(reminders.fingerprint)|\(rules.dayStart.label)|\(group.minutes)|\(selectionFingerprint(group))"
+        let day = rules.dayStart.dayKey(for: now)
+        let fp = base + "|" + day
+        let stored = SharedStorage.fingerprint(group.id)
+        let stale = stored.map { !$0.hasPrefix(base + "|") } ?? true
+        let rearm = daily && stored != fp && Engine.isSafeToRearm(dayStart: rules.dayStart, now: now)
+        if !center.activities.contains(group.activityName) || stale || rearm {
+            let schedule = DeviceActivitySchedule(
+                intervalStart: rules.dayStart.intervalStart,
+                intervalEnd: rules.dayStart.intervalEnd,
+                repeats: true
+            )
+            var plan = LimitGroup.thresholdPlan(remaining: group.minutes)
+            if rules.dayStart.spansMidnight { plan.merge(LimitGroup.checkpointPlan(minutes: group.minutes)) { first, _ in first } }
+            plan.merge(Reminder.plan(limit: group.minutes, settings: reminders)) { first, _ in first }
+            SharedStorage.setFingerprint(fp, for: group.id)
+            center.stopMonitoring([group.activityName])
+            do {
+                try center.startMonitoring(group.activityName, during: schedule, events: group.events(plan))
+            } catch {
+                SharedStorage.setFingerprint(nil, for: group.id)
+                NSLog("TimeKeeper startMonitoring \(group.name): \(error)")
+            }
+        }
+        Night.arm(group, rules: rules, center: center, now: now)
+    }
+
+    static func isSafeToRearm(dayStart: DayStart, now: Date, calendar: Calendar = .current) -> Bool {
+        let seconds = now.timeIntervalSince(calendar.startOfDay(for: now))
+        return seconds >= dayStart.secondsFromMidnight + Policy.rearmMargin && seconds <= 86_400 - Policy.rearmMargin
+    }
+
+    static func selectionFingerprint(_ group: LimitGroup) -> String {
+        ((try? JSONEncoder().encode(group.selection)) ?? Data()).base64EncodedString()
     }
 }
