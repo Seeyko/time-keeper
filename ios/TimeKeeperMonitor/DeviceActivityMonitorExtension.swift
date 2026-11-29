@@ -8,7 +8,7 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         super.intervalDidStart(for: activity)
         Engine.closePassIfDue()
         if let id = Night.groupID(from: activity) {
-            if !SharedStorage.isShieldedToday(id) {
+            if !SharedStorage.isShieldedToday(id), nightLimitReachable(id) {
                 breakSession(id)
                 Shield.clear(id)
             }
@@ -70,6 +70,13 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         guard !SharedStorage.suspended, SharedStorage.activePass?.groupID != id,
               let group = SharedStorage.load().active.groups.first(where: { $0.id == id }) else { return }
         Shield.apply(group)
+    }
+
+    private func nightLimitReachable(_ id: UUID) -> Bool {
+        let rules = SharedStorage.load().active
+        guard let group = rules.groups.first(where: { $0.id == id }) else { return false }
+        let used = SharedStorage.usage(for: id, day: SharedStorage.todayKey())
+        return Night.remaining(limit: group.minutes, used: used) <= Night.minutes(dayStart: rules.dayStart)
     }
 
     private func breakSession(_ id: UUID) {
