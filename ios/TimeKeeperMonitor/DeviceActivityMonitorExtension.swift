@@ -22,7 +22,7 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
                 PassReminder.cancel()
                 Engine.closePass(of: id)
             }
-            breakSession(id)
+            if !SharedStorage.load().active.dayStart.spansMidnight { breakSession(id) }
             Shield.clear(id)
         }
         armNight(id)
