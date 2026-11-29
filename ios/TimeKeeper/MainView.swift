@@ -185,6 +185,7 @@ extension MainView {
         switch router.destination {
         case .sites: sites = true
         case .settings: settings = true
+        case .newLimit: newGroup = LimitGroup(name: "")
         case nil: return
         }
         router.destination = nil
