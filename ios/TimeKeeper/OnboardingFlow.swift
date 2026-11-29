@@ -47,7 +47,9 @@ enum OnboardingGoal: String, CaseIterable, Identifiable {
 }
 
 struct OnboardingFlow: View {
+    var replay = false
     @EnvironmentObject private var model: AppModel
+    @Environment(\.dismiss) private var dismiss
     @ObservedObject private var auth = AuthorizationCenter.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -66,7 +68,8 @@ struct OnboardingFlow: View {
     @State private var demoPicked = false
 
     private var flow: [OnboardingStep] {
-        OnboardingStep.allCases.filter { step in
+        if replay { return [.welcome, .hours, .aha, .how] }
+        return OnboardingStep.allCases.filter { step in
             switch step {
             case .apps, .minutes, .notify: goal != .site
             case .site: goal == .site
@@ -384,7 +387,7 @@ struct OnboardingFlow: View {
     private var cta: String {
         switch step {
         case .welcome: "Commencer"
-        case .how: "Poser ma limite"
+        case .how: replay ? "OK" : "Poser ma limite"
         case .access: requesting ? "Un instant…" : "Autoriser"
                 case .notify: "Me prévenir"
         case .site: "Bloquer ce site"
@@ -403,6 +406,10 @@ struct OnboardingFlow: View {
     }
 
     private func next() {
+        if replay && step == flow.last {
+            dismiss()
+            return
+        }
         switch step {
         case .access:
             requestAccess()
@@ -578,7 +585,7 @@ private struct ShieldPreview: View {
         .padding(.top, 40)
         .foregroundStyle(Color(uiColor: Theme.uiColor(0xECE5D4)))
         .padding(24)
-        .frame(width: 280, height: 400)
+        .frame(maxWidth: 280, minHeight: 400)
         .background(Theme.night, in: RoundedRectangle(cornerRadius: 36, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Écran de blocage : un seul bouton, Fermer.")

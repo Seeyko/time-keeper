@@ -15,7 +15,7 @@ struct PassToken: View {
     var ticking = true
     @Environment(\.colorScheme) private var scheme
 
-    private static var threeD: Bool { device && TokenModel.prototype != nil }
+    private static var threeD: Bool { device && !ProcessInfo.processInfo.isLowPowerModeEnabled && TokenModel.prototype != nil }
     private static let device = MTLCreateSystemDefaultDevice() != nil
 
     private var spoken: String {
