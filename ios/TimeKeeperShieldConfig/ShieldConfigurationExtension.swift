@@ -13,7 +13,7 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             icon: UIImage(named: "owl-cadenas"),
             title: ShieldConfiguration.Label(text: title, color: .white),
             subtitle: ShieldConfiguration.Label(
-                text: "Ta limite du jour est atteinte. Ça se débloque demain, pas avant.",
+                text: "À demain.",
                 color: UIColor(red: 0.769, green: 0.796, blue: 0.855, alpha: 1)
             ),
             primaryButtonLabel: ShieldConfiguration.Label(text: "Fermer", color: night),

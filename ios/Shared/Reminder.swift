@@ -30,8 +30,8 @@ enum Reminder: String, CaseIterable {
 
     func body(limit: Int, settings: ReminderSettings) -> String {
         switch self {
-        case .half: "La moitié de ton temps est passée. Il te reste \(limit - limit / 2) min."
-        case .before: "Plus que \(settings.minutesBefore) min. Ferme maintenant pour en garder pour plus tard."
+        case .half: "Encore \(limit - limit / 2) min."
+        case .before: "Plus que \(settings.minutesBefore) min."
         }
     }
 

@@ -106,9 +106,9 @@ struct PaywallView: View {
 
 private struct TrialTimeline: View {
     private let steps = [
-        ("Aujourd'hui", "Tout est ouvert"),
-        ("Jour \(Plan.trialReminderDay)", "Je te rappelle la fin de l'essai"),
-        ("Jour \(Plan.trialDays)", "Premier paiement, sauf si tu annules"),
+        ("Aujourd'hui", "Gratuit"),
+        ("Jour \(Plan.trialReminderDay)", "Rappel"),
+        ("Jour \(Plan.trialDays)", "Premier paiement"),
     ]
 
     var body: some View {

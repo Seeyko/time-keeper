@@ -103,7 +103,7 @@ struct MainView: View {
                     }
                     .sensoryFeedback(.selection, trigger: newGroup?.id)
                 } header: {
-                    Text("Limites par jour")
+                    Text("Limites")
                 }
 
                 if verdict != .suspended {
@@ -138,8 +138,6 @@ struct MainView: View {
                             TileLabel("Sites bloqués", glyph: .globe, tint: .indigo)
                         }
                     }
-                } header: {
-                    Text("Sites")
                 }
 
                 Section {
@@ -247,7 +245,7 @@ extension View {
         )) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Ce changement s'applique le \(date.wrappedValue?.formatted(date: .abbreviated, time: .shortened) ?? "").")
+            Text("Le \(date.wrappedValue?.formatted(date: .abbreviated, time: .shortened) ?? "").")
         }
     }
 }

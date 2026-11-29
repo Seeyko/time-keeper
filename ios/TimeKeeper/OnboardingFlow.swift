@@ -158,7 +158,7 @@ struct OnboardingFlow: View {
 
     private var hoursStep: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Combien de temps sur ton téléphone, par jour ?")
+            StepTitle("Ton temps d'écran par jour ?")
                 .padding(.bottom, 12)
             ForEach(PhoneHours.allCases) { option in
                 Choice(label: option.label, on: hours == option) { hours = option }
@@ -170,11 +170,8 @@ struct OnboardingFlow: View {
         VStack(spacing: 16) {
             Spacer()
             CountUp(target: hours.daysPerYear)
-            Text("jours par an sur ton téléphone.")
+            Text("jours par an.")
                 .font(Theme.heading)
-                .multilineTextAlignment(.center)
-            Text("Time Keeper t'en rend une partie.")
-                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Spacer()
         }
@@ -183,7 +180,7 @@ struct OnboardingFlow: View {
 
     private var how: some View {
         VStack(spacing: 18) {
-            StepTitle("Quand ton temps est fini, l'app se ferme.", line: "Aucun bouton pour continuer. Rien à contourner.")
+            StepTitle("Temps fini, app fermée.")
                 .padding(.top, 8)
             ShieldPreview()
             Spacer(minLength: 0)
@@ -192,7 +189,7 @@ struct OnboardingFlow: View {
 
     private var goalsStep: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Qu'est-ce qui te prend le plus de temps ?")
+            StepTitle("Ce qui te prend le plus ?")
                 .padding(.bottom, 12)
             ForEach(OnboardingGoal.allCases) { option in
                 Choice(label: option.label, on: goal == option) { goal = option }
@@ -202,17 +199,14 @@ struct OnboardingFlow: View {
 
     private var access: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Autorise Temps d'écran.", line: "C'est lui qui compte ton temps et bloque. Rien ne quitte ton iPhone.")
+            StepTitle("Autorise Temps d'écran.")
             if requesting {
-                HStack(spacing: 10) {
-                    ProgressView()
-                    Text("iOS ouvre sa fenêtre…").foregroundStyle(.secondary)
-                }
-                .padding(.top, 8)
+                ProgressView()
+                    .padding(.top, 8)
                 .transition(.opacity)
             }
             if accessDenied {
-                Text("Sans cette autorisation, rien ne se bloque.")
+                Text("Sans ça, rien ne bloque.")
                     .font(.subheadline)
                     .foregroundStyle(Theme.blocked)
             }
@@ -222,7 +216,7 @@ struct OnboardingFlow: View {
 
     private var apps: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Quelles apps te prennent du temps ?", line: "Elles partagent un seul compteur.")
+            StepTitle("Quelles apps ?")
             Spacer()
             if appsChosen && !model.demo {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 18) {
@@ -272,7 +266,7 @@ struct OnboardingFlow: View {
 
     private var minutesStep: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Combien par jour ?", line: "Pour l'allonger, il faudra attendre 24 h.")
+            StepTitle("Combien par jour ?", line: "Allonger prend 24 h.")
             Spacer()
             ValueStepper(value: formatMinutes(minutes), lessLabel: "Moins 5 minutes", moreLabel: "Plus 5 minutes") {
                 minutes = max(Policy.minutesRange.lowerBound, minutes - 5)
@@ -285,7 +279,7 @@ struct OnboardingFlow: View {
 
     private var siteStep: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Quel site bloquer ?", line: "Seulement lui, tout le temps, dans tous les navigateurs.")
+            StepTitle("Quel site ?")
                 .padding(.bottom, 12)
             TextField("youtube.com", text: $site)
                 .textInputAutocapitalization(.never)
@@ -312,9 +306,6 @@ struct OnboardingFlow: View {
             Text("Je te préviens avant la fin.")
                 .font(Theme.heading)
                 .multilineTextAlignment(.center)
-            Text("À la moitié de ton temps, puis 5 min avant. Même en mode Concentration.")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
             Spacer()
         }
     }
@@ -323,11 +314,8 @@ struct OnboardingFlow: View {
         VStack(spacing: 16) {
             Spacer()
             Owl(name: "owl-cadenas", label: "Le hibou tient un cadenas", height: 190)
-            Text("Verrouille la suppression d'apps.")
+            Text("Interdis de supprimer des apps.")
                 .font(Theme.heading)
-                .multilineTextAlignment(.center)
-            Text("Sinon, supprimer Time Keeper suffit. Ça vaut pour toutes tes apps.")
-                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Spacer()
         }
@@ -352,10 +340,6 @@ struct OnboardingFlow: View {
                     .accessibilityElement(children: .combine)
                 }
             }
-            Text("Ton temps d'aujourd'hui compte déjà.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
             Spacer(minLength: 0)
         }
     }
@@ -576,12 +560,11 @@ private struct ShieldPreview: View {
                 .scaledToFit()
                 .frame(width: 64, height: 64)
                 .accessibilityHidden(true)
-            Text("Cette app est bloquée")
+            Text("Instagram est bloquée")
                 .font(.headline)
-            Text("Ta limite du jour est atteinte. Ça se débloque demain, pas avant.")
+            Text("À demain.")
                 .font(.subheadline)
                 .foregroundStyle(Theme.nightSecondary)
-                .multilineTextAlignment(.center)
             Spacer()
             Text("Fermer")
                 .font(.headline)
@@ -595,7 +578,7 @@ private struct ShieldPreview: View {
         .frame(width: 280, height: 400)
         .background(Theme.night, in: RoundedRectangle(cornerRadius: 36, style: .continuous))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Exemple d'écran de blocage : cette app est bloquée, un seul bouton Fermer.")
+        .accessibilityLabel("Écran de blocage : un seul bouton, Fermer.")
     }
 }
 

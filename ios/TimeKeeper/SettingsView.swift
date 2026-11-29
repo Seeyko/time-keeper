@@ -14,7 +14,7 @@ struct SettingsView: View {
     var body: some View {
         List {
             Section {
-                HeaderCard(title: "Réglages", detail: "Time Keeper, version \(version)") {
+                HeaderCard(title: "Réglages", detail: "Version \(version)") {
                     Image("owl-garde")
                         .resizable()
                         .scaledToFit()

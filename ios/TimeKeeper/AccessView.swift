@@ -15,9 +15,6 @@ struct AccessView: View {
                 .accessibilityHidden(true)
             Text("Time Keeper")
                 .font(Theme.title)
-            Text("Il a besoin de Temps d'écran pour bloquer. Rien ne quitte ton iPhone.")
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
             if let error {
                 Text(error)
                     .font(.footnote)

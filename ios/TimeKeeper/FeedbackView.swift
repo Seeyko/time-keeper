@@ -35,14 +35,14 @@ struct FeedbackView: View {
                     .lineLimit(5...12)
             }
             Section {
-                TextField("Ton e-mail, pour te répondre", text: $email)
+                TextField("E-mail (facultatif)", text: $email)
                     .keyboardType(.emailAddress)
                     .textContentType(.emailAddress)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
             } footer: {
                 if failed {
-                    Text("Pas envoyé. Réessaie dans un moment.")
+                    Text("Pas envoyé. Réessaie.")
                         .foregroundStyle(Theme.blocked)
                 }
             }

@@ -16,13 +16,13 @@ struct GroupEditorView: View {
         List {
             Section {
                 Stepper(value: $group.minutes, in: Policy.minutesRange, step: 5) {
-                    LabeledContent("Par jour") {
+                    LabeledContent("Temps") {
                         Text(formatMinutes(group.minutes)).monospacedDigit()
                     }
                 }
                 .sensoryFeedback(.selection, trigger: group.minutes)
             } header: {
-                Text("Temps total par jour")
+                Text("Par jour")
             }
 
             Section {
@@ -50,7 +50,7 @@ struct GroupEditorView: View {
             } header: {
                 Text("Apps et sites")
             } footer: {
-                Text("Ici, un site n'est bloqué que dans Safari. Pour tous les navigateurs, ajoute-le aux sites bloqués.")
+                Text("Ici, un site n'est bloqué que dans Safari.")
             }
 
             if !isNew {

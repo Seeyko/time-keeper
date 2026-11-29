@@ -11,7 +11,7 @@ struct DomainsView: View {
     var body: some View {
         List {
             Section {
-                HeaderCard(title: "Sites bloqués", detail: "Tout le temps, dans tous les navigateurs. Pour l'app, crée une limite.") {
+                HeaderCard(title: "Sites bloqués", detail: "Partout, tout le temps.") {
                     Tile(glyph: .globe, tint: .indigo, points: 60)
                 }
             }
