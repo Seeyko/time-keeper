@@ -46,12 +46,10 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         super.eventDidReachThreshold(event, activity: activity)
         if closePass(for: activity) { return }
         guard !SharedStorage.suspended, let signal = LimitSignal(event) else { return }
-        let night = Night.groupID(from: activity)
-        guard let id = LimitGroup.id(from: activity) ?? night else { return }
+        guard let id = LimitGroup.id(from: activity) ?? Night.groupID(from: activity) else { return }
         let rules = SharedStorage.load().active
         guard let group = rules.groups.first(where: { $0.id == id }) else { return }
         let today = SharedStorage.todayKey()
-        if night != nil, SharedStorage.night(id)?.day != today { return }
 
         switch signal {
         case .reminder(let reminder):

@@ -27,30 +27,38 @@ final class WatchTests: XCTestCase {
         }
     }
 
-    func testNightCoversMidnightToDayStart() {
-        let window = NightWindow.current(dayStart: fourAM, now: at(28, 21), calendar: calendar)
-        XCTAssertEqual(window?.day, "2026-11-28")
-        XCTAssertEqual(window?.start, at(29, 0))
-        XCTAssertEqual(window?.end, at(29, 3, 59, 59))
+    func testNightRunsFromMidnightToDayStartWithoutDates() {
+        XCTAssertEqual(Night.intervalEnd(dayStart: fourAM), DateComponents(hour: 3, minute: 59, second: 59))
+        XCTAssertEqual(Night.intervalEnd(dayStart: DayStart(hour: 1, minute: 30)), DateComponents(hour: 1, minute: 29, second: 59))
+        XCTAssertEqual(Night.minutes(dayStart: fourAM), 240)
     }
 
-    func testNightStartedLateStartsNowAndKeepsTheSameDay() {
-        let window = NightWindow.current(dayStart: fourAM, now: at(29, 0, 40), calendar: calendar)
-        XCTAssertEqual(window?.day, "2026-11-28")
-        XCTAssertEqual(window?.midnight, at(29, 0))
-        XCTAssertEqual(window?.start, at(29, 0, 40))
-        XCTAssertEqual(window?.end, at(29, 3, 59, 59))
+    func testNightOnlyWhenLongEnoughForApple() {
+        XCTAssertFalse(Night.isMonitored(dayStart: DayStart()))
+        XCTAssertFalse(Night.isMonitored(dayStart: DayStart(hour: 0, minute: 10)))
+        XCTAssertTrue(Night.isMonitored(dayStart: DayStart(hour: 0, minute: 15)))
+        XCTAssertTrue(Night.isMonitored(dayStart: fourAM))
     }
 
-    func testNightIsNeverShorterThanAppleMinimum() {
-        let window = NightWindow.current(dayStart: fourAM, now: at(29, 3, 55), calendar: calendar)!
-        XCTAssertGreaterThanOrEqual(window.end.timeIntervalSince(window.start) + 1, Policy.minimumInterval)
-        let early = NightWindow.current(dayStart: DayStart(hour: 0, minute: 5), now: at(28, 12), calendar: calendar)!
-        XCTAssertGreaterThanOrEqual(early.end.timeIntervalSince(early.start) + 1, Policy.minimumInterval)
+    func testEventsLongerThanThePeriodAreLeftOut() {
+        let plan = LimitGroup.thresholdPlan(remaining: 238)
+        XCTAssertEqual(Set(LimitGroup.fitting(plan, within: 240).values), [238, 239])
+        XCTAssertEqual(LimitGroup.fitting(["threshold": 0], within: 240), [:])
+        XCTAssertEqual(fourAM.dayMinutes, 20 * 60)
+        XCTAssertEqual(DayStart().dayMinutes, 24 * 60)
     }
 
-    func testNoNightWhenDayStartsAtMidnight() {
-        XCTAssertNil(NightWindow.current(dayStart: DayStart(), now: at(28, 23), calendar: calendar))
+    func testAllActivitiesFitInAppleLimit() {
+        XCTAssertLessThanOrEqual(Policy.maxGroups * 2 + 1, Policy.maxActivities)
+    }
+
+    func testFewEventsPerActivity() {
+        for limit in Policy.minutesRange {
+            let count = LimitGroup.thresholdPlan(remaining: limit).count
+                + LimitGroup.checkpointPlan(minutes: limit).count
+                + Reminder.plan(limit: limit, settings: ReminderSettings()).count
+            XCTAssertLessThanOrEqual(count, 14, "\(limit)")
+        }
     }
 
     func testNightLeavesOnlyWhatIsLeftOfTheDay() {
@@ -80,6 +88,7 @@ final class WatchTests: XCTestCase {
             }
         }
         XCTAssertEqual(Set(LimitGroup.checkpointPlan(minutes: 30).values), [5, 10, 15, 20, 25])
+        XCTAssertEqual(Set(LimitGroup.checkpointPlan(minutes: 120).values), [15, 30, 45, 60, 75, 90, 105])
     }
 
     func testEventNamesNeverCollide() {
