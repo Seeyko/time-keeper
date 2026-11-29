@@ -20,8 +20,8 @@ Sources : documentation Apple (DeviceActivity, ManagedSettings, FamilyControls) 
 | Surveillance qui traverse minuit (début de journée à 4 h) | Oui | Journée jusqu'à 23 h 59, nuit séparée de 0 h au début de journée (`Night`) | Forum 749006, cas du testeur |
 | Session d'app commencée avant minuit, laissée ouverte | Oui | À minuit, si la limite peut tomber dans la nuit, blocage posé 1,5 s puis retiré : la session est coupée (`breakSession`) | Récit du testeur. Effet de la coupure : supposé |
 | Planning avec jour et date qui déclenche mal | Oui | La nuit est un horaire répété sans date | Forums 726331, 749006 |
-| Seuil raté une fois par iOS | Oui | Seuils de secours à +1, +3, +10 min | Forum 737741 |
-| iOS perd des événements quand il y en a trop | Oui | Au plus 13 événements par surveillance (`testFewEventsPerActivity`) | Forum 733402 |
+| Seuil raté une fois par iOS | Oui | Seuils de secours à +1, +3, +10, +60 min | Forum 737741 |
+| iOS perd des événements quand il y en a trop | Oui | Au plus 14 événements par surveillance (`testFewEventsPerActivity`) | Forum 733402 |
 | Plus de 20 surveillances | Oui | 9 limites au plus, 2 surveillances chacune + la parenthèse (`Policy.maxGroups`) | Forum 710915 |
 | Seuil plus long que l'intervalle | Oui | Événements trop longs retirés (`LimitGroup.fitting`) | Supposé (prudence) |
 | Surveillance perdue ou abîmée | Oui | Réarmée à chaque ouverture, une fois par jour, et par l'extension en fin de journée | Doc (`startMonitoring` remplace) |
