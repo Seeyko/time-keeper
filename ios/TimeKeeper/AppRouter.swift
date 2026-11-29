@@ -9,6 +9,7 @@ final class AppRouter: ObservableObject {
     enum Destination: String {
         case sites = "com.seeyko.timekeeper.sites"
         case settings = "com.seeyko.timekeeper.settings"
+        case newLimit = "com.seeyko.timekeeper.newlimit"
     }
 
     @Published var destination: Destination?
