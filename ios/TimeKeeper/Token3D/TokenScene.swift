@@ -6,6 +6,7 @@ struct TokenScene: UIViewRepresentable {
     let stock: Int
     let ticking: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var scheme
 
     func makeCoordinator() -> TokenRig {
         TokenRig()
@@ -24,11 +25,13 @@ struct TokenScene: UIViewRepresentable {
         view.scene = context.coordinator.scene
         view.pointOfView = context.coordinator.camera
         context.coordinator.start(reduceMotion: reduceMotion)
+        context.coordinator.setNight(scheme == .dark)
         context.coordinator.apply(face: face, stock: stock, ticking: ticking, animated: false, reduceMotion: reduceMotion)
         return view
     }
 
     func updateUIView(_ view: SCNView, context: Context) {
+        context.coordinator.setNight(scheme == .dark)
         context.coordinator.apply(face: face, stock: stock, ticking: ticking, animated: true, reduceMotion: reduceMotion)
     }
 

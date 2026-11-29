@@ -74,7 +74,7 @@ struct PassSheet: View {
         let heading: String = title(verdict: verdict, left: left, until: until)
         let spoken: String = left.map { "Ouverture dans \($0) secondes" } ?? heading
         let headingFont: Font = left == nil ? .title.bold() : .system(size: 72, weight: .bold, design: .rounded)
-        let headingColor: Color = failed && listing ? Theme.blocked : .primary
+        let headingColor: Color = failed && listing ? Theme.blocked : Theme.ink
         return VStack(spacing: 0) {
             if !listing {
                 Spacer(minLength: 0)
@@ -95,21 +95,24 @@ struct PassSheet: View {
             .padding(.top, 8)
             if listing {
                 List {
-                    Section {
-                        ForEach(blocked) { group in
-                            row(group)
-                        }
-                        Picker("Me prévenir", selection: Binding(
-                            get: { pass.reminder },
-                            set: { pass.setReminder($0) }
-                        )) {
-                            ForEach(PassReminder.allCases, id: \.self) { choice in
-                                Text(choice.label).tag(choice)
+                    Group {
+                        Section {
+                            ForEach(blocked) { group in
+                                row(group)
+                            }
+                            Picker("Me prévenir", selection: Binding(
+                                get: { pass.reminder },
+                                set: { pass.setReminder($0) }
+                            )) {
+                                ForEach(PassReminder.allCases, id: \.self) { choice in
+                                    Text(choice.label).tag(choice)
+                                }
                             }
                         }
                     }
+                    .listRowBackground(Theme.surface)
                 }
-                .listStyle(.insetGrouped)
+                .nightList()
                 .contentMargins(.top, 16, for: .scrollContent)
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollContentBackground(.hidden)
@@ -118,7 +121,7 @@ struct PassSheet: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(uiColor: .systemGroupedBackground))
+        .background(Theme.ground)
         .safeAreaInset(edge: .bottom) {
             action(verdict: verdict, airlock: left != nil, open: until != nil)
                 .padding(.horizontal, 24)
@@ -135,7 +138,7 @@ struct PassSheet: View {
                     .font(.headline)
                     .foregroundStyle(.primary)
                     .frame(maxWidth: .infinity, minHeight: 50)
-                    .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(Theme.raised, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
             .buttonStyle(.plain)
         } else if open {
@@ -144,12 +147,12 @@ struct PassSheet: View {
             } label: {
                 Text("OK").frame(maxWidth: .infinity)
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .primaryButton()
         } else if verdict == .available {
             Button(action: start) {
                 Text("Ouvrir 5 min").frame(maxWidth: .infinity)
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .primaryButton()
             .disabled(target == nil)
         }
     }

@@ -13,85 +13,88 @@ struct SettingsView: View {
 
     var body: some View {
         List {
-            Section {
-                HeaderCard(title: "Réglages", detail: "Version \(version)") {
-                    Image("owl-garde")
-                        .resizable()
-                        .scaledToFit()
-                        .padding(8)
-                        .frame(width: 72, height: 72)
-                        .background(Theme.paper, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .accessibilityHidden(true)
-                }
-            }
-
-            Section {
-                DatePicker(selection: dayStartBinding, displayedComponents: .hourAndMinute) {
-                    TileLabel("Remise à zéro à", glyph: .reset, tint: .blue)
-                }
-                Toggle(isOn: Binding(
-                    get: { model.draft.denyAppRemoval },
-                    set: { on in handle(model.setDenyAppRemoval(on)) }
-                )) {
-                    TileLabel("Verrouiller la suppression d'apps", glyph: .lock, tint: .gray)
-                }
-                .tint(.green)
-            }
-
-            Section {
-                Toggle(isOn: Binding(
-                    get: { model.reminders.atHalf },
-                    set: { on in var r = model.reminders; r.atHalf = on; model.setReminders(r) }
-                )) {
-                    TileLabel("Me prévenir à la moitié", glyph: .bell, tint: .orange)
-                }
-                .tint(.green)
-                Picker(selection: Binding(
-                    get: { model.reminders.minutesBefore },
-                    set: { m in var r = model.reminders; r.minutesBefore = m; model.setReminders(r) }
-                )) {
-                    ForEach(ReminderSettings.beforeChoices, id: \.self) { minutes in
-                        Text(minutes == 0 ? "Jamais" : "\(minutes) min").tag(minutes)
-                    }
-                } label: {
-                    TileLabel("Me prévenir avant la fin", glyph: .clockAlert, tint: .orange)
-                }
-                if model.notificationsDenied && (model.reminders.atHalf || model.reminders.minutesBefore > 0) {
-                    Button("Autoriser les notifications") {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    }
-                    .frame(minHeight: 44)
-                }
-            }
-
-            Section {
-                Toggle(isOn: $analytics) {
-                    TileLabel("Statistiques anonymes", glyph: .chart, tint: .purple)
-                }
-                .tint(.green)
-                .onChange(of: analytics) { _, on in Analytics.enabled = on }
-                Button {
-                    feedback = true
-                } label: {
-                    HStack {
-                        TileLabel("Ton avis", glyph: .email, tint: .teal)
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.tertiary)
+            Group {
+                Section {
+                    HeaderCard(title: "Réglages", detail: "Version \(version)") {
+                        Image("owl-garde")
+                            .resizable()
+                            .scaledToFit()
+                            .padding(8)
+                            .frame(width: 72, height: 72)
+                            .background(Theme.paper, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .accessibilityHidden(true)
                     }
                 }
-                .foregroundStyle(.primary)
+
+                Section {
+                    DatePicker(selection: dayStartBinding, displayedComponents: .hourAndMinute) {
+                        TileLabel("Remise à zéro à", glyph: .reset, tint: .blue)
+                    }
+                    Toggle(isOn: Binding(
+                        get: { model.draft.denyAppRemoval },
+                        set: { on in handle(model.setDenyAppRemoval(on)) }
+                    )) {
+                        TileLabel("Verrouiller la suppression d'apps", glyph: .lock, tint: .gray)
+                    }
+                    .tint(Theme.on)
+                }
+
+                Section {
+                    Toggle(isOn: Binding(
+                        get: { model.reminders.atHalf },
+                        set: { on in var r = model.reminders; r.atHalf = on; model.setReminders(r) }
+                    )) {
+                        TileLabel("Me prévenir à la moitié", glyph: .bell, tint: .orange)
+                    }
+                    .tint(Theme.on)
+                    Picker(selection: Binding(
+                        get: { model.reminders.minutesBefore },
+                        set: { m in var r = model.reminders; r.minutesBefore = m; model.setReminders(r) }
+                    )) {
+                        ForEach(ReminderSettings.beforeChoices, id: \.self) { minutes in
+                            Text(minutes == 0 ? "Jamais" : "\(minutes) min").tag(minutes)
+                        }
+                    } label: {
+                        TileLabel("Me prévenir avant la fin", glyph: .clockAlert, tint: .orange)
+                    }
+                    if model.notificationsDenied && (model.reminders.atHalf || model.reminders.minutesBefore > 0) {
+                        Button("Autoriser les notifications") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                        }
+                        .frame(minHeight: 44)
+                    }
+                }
+
+                Section {
+                    Toggle(isOn: $analytics) {
+                        TileLabel("Statistiques anonymes", glyph: .chart, tint: .purple)
+                    }
+                    .tint(Theme.on)
+                    .onChange(of: analytics) { _, on in Analytics.enabled = on }
+                    Button {
+                        feedback = true
+                    } label: {
+                        HStack {
+                            TileLabel("Ton avis", glyph: .email, tint: .teal)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                    .foregroundStyle(.primary)
+                }
             }
+            .listRowBackground(Theme.surface)
         }
-        .listStyle(.insetGrouped)
+        .nightList()
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.selection, trigger: model.reminders)
         .sensoryFeedback(.selection, trigger: analytics)
         .sensoryFeedback(.selection, trigger: feedback)
         .sheet(isPresented: $feedback) {
             NavigationStack { FeedbackView() }
-                .tint(.blue)
+                .tint(Theme.link)
         }
         .delayedAlert($delayedUntil)
     }

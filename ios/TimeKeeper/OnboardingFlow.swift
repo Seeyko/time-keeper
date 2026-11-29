@@ -90,6 +90,7 @@ struct OnboardingFlow: View {
                 content
                     .id(step)
                     .transition(swap)
+                    .foregroundStyle(Theme.ink)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .padding(.horizontal, 24)
@@ -100,6 +101,7 @@ struct OnboardingFlow: View {
         .onChange(of: step) { _, now in Analytics.capture("onboarding_step_viewed", ["step": "\(now)"]) }
         .familyActivityPicker(isPresented: $showPicker, selection: $selection)
         .tint(Theme.accent)
+        .background(NightSky())
     }
 
     private var position: Int { flow.firstIndex(of: step) ?? 0 }
@@ -358,7 +360,7 @@ struct OnboardingFlow: View {
             Button(action: next) {
                 Text(cta).frame(maxWidth: .infinity)
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .primaryButton()
             .disabled(ctaDisabled)
             .opacity(step == .apps && !appsChosen ? 0 : 1)
             .accessibilityHidden(step == .apps && !appsChosen)
@@ -559,6 +561,7 @@ private struct ShieldPreview: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 64, height: 64)
+                .environment(\.colorScheme, .dark)
                 .accessibilityHidden(true)
             Text("Instagram est bloquée")
                 .font(.headline)
@@ -570,10 +573,10 @@ private struct ShieldPreview: View {
                 .font(.headline)
                 .foregroundStyle(Theme.night)
                 .frame(maxWidth: .infinity, minHeight: 50)
-                .background(.white, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background(Color(uiColor: Theme.uiColor(Theme.lumeHex)), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
         .padding(.top, 40)
-        .foregroundStyle(.white)
+        .foregroundStyle(Color(uiColor: Theme.uiColor(0xECE5D4)))
         .padding(24)
         .frame(width: 280, height: 400)
         .background(Theme.night, in: RoundedRectangle(cornerRadius: 36, style: .continuous))
@@ -630,6 +633,7 @@ private struct CountUp: View {
             .font(.system(size: size, weight: .semibold, design: .serif).monospacedDigit())
             .foregroundStyle(Theme.accent)
             .contentTransition(.numericText(value: Double(value)))
+            .lumeGlow(14)
             .sensoryFeedback(.impact(weight: .medium), trigger: value == target)
             .task {
                 if reduceMotion { value = target; return }

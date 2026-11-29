@@ -21,6 +21,8 @@ final class TokenRig {
     private var reduceMotion = false
     private var openLeft: (fraction: Double, at: CFTimeInterval)?
     private var kickedAt: CFTimeInterval = 0
+    private var night: Bool?
+    private let key = SCNNode()
 
     private static let spreadDistance: Float = 0.036
     private static let spinKey = "spin"
@@ -70,7 +72,6 @@ final class TokenRig {
         light.zNear = 0.1
         light.zFar = 10
         light.shadowBias = 0.5
-        let key = SCNNode()
         key.light = light
         key.position = SCNVector3(-1.2, 1.8, 2.6)
         key.look(at: SCNVector3(0, 0, 0))
@@ -111,6 +112,25 @@ final class TokenRig {
         tilt.removeAllActions()
     }
 
+    func setNight(_ dark: Bool) {
+        guard night != dark else { return }
+        night = dark
+        scene.lightingEnvironment.contents = dark ? (TokenModel.nightEnvironment ?? TokenModel.environment) : TokenModel.environment
+        scene.lightingEnvironment.intensity = dark ? 1.0 : 1.35
+        key.light?.intensity = dark ? 700 : 1500
+        key.light?.color = dark ? UIColor(red: 0.78, green: 0.86, blue: 1, alpha: 1) : UIColor.white
+        filet?.geometry?.materials.forEach { $0.emission.contents = dark ? TokenModel.lume : UIColor.black }
+        refreshJewels()
+    }
+
+    private func refreshJewels() {
+        for (index, jewel) in jewels.enumerated() {
+            let lit = stock > index && face != .spent
+            jewel.mesh.geometry?.firstMaterial?.diffuse.contents = lit ? (night == true ? TokenModel.lume : jewel.tint) : TokenRig.unlit
+            jewel.mesh.geometry?.firstMaterial?.emission.contents = lit ? (night == true ? TokenModel.lume : jewel.glow) : UIColor.black
+        }
+    }
+
     func apply(face newFace: PassToken.Face, stock newStock: Int, ticking newTicking: Bool, animated: Bool, reduceMotion: Bool) {
         let previous = face
         guard previous != newFace || stock != newStock || ticking != newTicking else { return }
@@ -128,11 +148,7 @@ final class TokenRig {
             position.x += paren.side * TokenRig.spreadDistance * Float(spread(newFace))
             paren.node.position = position
         }
-        for (index, jewel) in jewels.enumerated() {
-            let lit = newStock > index && newFace != .spent
-            jewel.mesh.geometry?.firstMaterial?.diffuse.contents = lit ? jewel.tint : TokenRig.unlit
-            jewel.mesh.geometry?.firstMaterial?.emission.contents = lit ? jewel.glow : UIColor.black
-        }
+        refreshJewels()
         let gauge = gauge(newFace)
         filet?.geometry?.materials.forEach { material in
             material.setValue(NSNumber(value: gauge.lower), forKey: "lower")

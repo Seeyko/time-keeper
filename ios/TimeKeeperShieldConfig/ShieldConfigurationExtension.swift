@@ -4,20 +4,21 @@ import UIKit
 
 final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
 
-    private let night = UIColor(red: 0.043, green: 0.082, blue: 0.188, alpha: 1)
+    private let night = UIColor(red: 0.020, green: 0.027, blue: 0.051, alpha: 1)
+    private let lume = UIColor(red: 0.651, green: 0.949, blue: 0.784, alpha: 1)
 
     private func make(title: String) -> ShieldConfiguration {
         ShieldConfiguration(
             backgroundBlurStyle: .systemUltraThinMaterialDark,
             backgroundColor: night,
             icon: UIImage(named: "owl-cadenas"),
-            title: ShieldConfiguration.Label(text: title, color: .white),
+            title: ShieldConfiguration.Label(text: title, color: UIColor(red: 0.925, green: 0.898, blue: 0.831, alpha: 1)),
             subtitle: ShieldConfiguration.Label(
                 text: "À demain.",
-                color: UIColor(red: 0.769, green: 0.796, blue: 0.855, alpha: 1)
+                color: UIColor(red: 0.557, green: 0.580, blue: 0.651, alpha: 1)
             ),
             primaryButtonLabel: ShieldConfiguration.Label(text: "Fermer", color: night),
-            primaryButtonBackgroundColor: .white,
+            primaryButtonBackgroundColor: lume,
             secondaryButtonLabel: nil
         )
     }

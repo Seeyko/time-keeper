@@ -52,6 +52,8 @@ enum TokenModel {
 
     static let environment: URL? = Bundle.main.url(forResource: "env", withExtension: "hdr")
         ?? Bundle.main.url(forResource: "env", withExtension: "png")
+    static let nightEnvironment: URL? = Bundle.main.url(forResource: "env-nuit", withExtension: "png")
+    static let lume = UIColor(red: 0xA6 / 255, green: 0xF2 / 255, blue: 0xC8 / 255, alpha: 1)
 
     static func instance() -> SCNNode? {
         guard let prototype else { return nil }

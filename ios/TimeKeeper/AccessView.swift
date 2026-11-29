@@ -11,6 +11,7 @@ struct AccessView: View {
             Dial()
                 .fill(Theme.accent, style: FillStyle(eoFill: true))
                 .frame(width: 96, height: 96)
+                .lumeGlow(16)
                 .padding(.bottom, 20)
                 .accessibilityHidden(true)
             Text("Time Keeper")
@@ -25,6 +26,7 @@ struct AccessView: View {
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity)
+        .background(NightSky())
         .safeAreaInset(edge: .bottom) {
             Button {
                 taps += 1
@@ -38,7 +40,7 @@ struct AccessView: View {
             } label: {
                 Text("Autoriser l'accès").frame(maxWidth: .infinity)
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .primaryButton()
             .sensoryFeedback(.selection, trigger: taps)
             .padding(.horizontal, 24)
             .padding(.bottom, 16)
