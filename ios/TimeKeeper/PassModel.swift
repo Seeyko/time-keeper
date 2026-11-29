@@ -39,6 +39,7 @@ final class PassModel: ObservableObject {
         let now = now ?? self.now
         if demo {
             if let active, active.isOver(at: now) { self.active = nil }
+            ParentheseActivity.sync(active, now: now)
             watch()
             return
         }
@@ -51,6 +52,7 @@ final class PassModel: ObservableObject {
             if current.stock > stored.stock { Analytics.capture("pass_earned", ["stock": current.stock], person: ["parentheses_stock": current.stock]) }
             ledger = current
         }
+        ParentheseActivity.sync(active, now: now)
         watch()
     }
 
@@ -70,6 +72,7 @@ final class PassModel: ObservableObject {
             refresh(now: now)
             reminder.schedule(for: group, until: pass.until, now: now)
             track(group, now: now)
+            ParentheseActivity.start(pass, name: group.name)
             return pass
         }
         let verdict = availability(blocked: blocked, dayStart: dayStart, now: now)
@@ -77,6 +80,7 @@ final class PassModel: ObservableObject {
         let pass = ActivePass(groupID: group.id, opened: now, until: now.addingTimeInterval(Policy.passDuration))
         ledger = Pass.spend(ledger, now: now, timeZone: .current, calendar: .current, dayStart: dayStart)
         active = pass
+        ParentheseActivity.start(pass, name: group.name)
         watch()
         return pass
     }
