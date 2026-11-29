@@ -40,6 +40,10 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
+        UIApplicationShortcutItems:
+          - UIApplicationShortcutItemType: com.seeyko.timekeeper.sites
+            UIApplicationShortcutItemTitle: Bloquer un site
+            UIApplicationShortcutItemIconSymbolName: globe
     entitlements:
       path: TimeKeeper/TimeKeeper.entitlements
       properties:

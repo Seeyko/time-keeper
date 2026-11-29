@@ -5,6 +5,7 @@ import StoreKit
 
 @main
 struct TimeKeeperApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var model = AppModel(
         demo: ProcessInfo.processInfo.arguments.contains("-demo"),
         demoOnboarding: ProcessInfo.processInfo.arguments.contains("-onboarding")

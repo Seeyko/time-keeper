@@ -9,6 +9,8 @@ struct MainView: View {
     @State private var settings = ProcessInfo.processInfo.arguments.contains("-settings")
     @State private var sites = ProcessInfo.processInfo.arguments.contains("-sites")
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ObservedObject private var router = AppRouter.shared
+    @State private var delayedUntil: Date?
 
     private var pendingIcon: some View {
         Image(systemName: "clock")
@@ -92,6 +94,11 @@ struct MainView: View {
                                          openUntil: pass.isOpen(group.id) ? pass.active?.until : nil,
                                          pending: model.hasPendingChange(group.id))
                             }
+                            .contextMenu {
+                                Button("Supprimer", systemImage: "trash", role: .destructive) {
+                                    if case .delayed(let date) = model.deleteGroup(group.id) { delayedUntil = date }
+                                }
+                            }
                         }
                         Button {
                             newGroup = LimitGroup(name: "")
@@ -167,6 +174,20 @@ struct MainView: View {
         }
         .tint(Theme.link)
         .sensoryFeedback(.success, trigger: model.draft)
+        .delayedAlert($delayedUntil)
+        .onAppear(perform: follow)
+        .onChange(of: router.destination) { _, _ in follow() }
+    }
+}
+
+extension MainView {
+    private func follow() {
+        switch router.destination {
+        case .sites: sites = true
+        case .settings: settings = true
+        case nil: return
+        }
+        router.destination = nil
     }
 }
 

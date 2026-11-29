@@ -42,6 +42,11 @@ struct DomainsView: View {
                 Section {
                     ForEach(model.draft.blockedDomains, id: \.self) { domain in
                         TileLabel(domain, glyph: .globe, tint: .indigo)
+                            .contextMenu {
+                                Button("Débloquer", systemImage: "lock.open", role: .destructive) {
+                                    handle(model.removeDomain(domain))
+                                }
+                            }
                     }
                     .onDelete { offsets in
                         let domains = offsets.map { model.draft.blockedDomains[$0] }
