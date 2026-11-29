@@ -109,6 +109,7 @@ enum SharedStorage {
         defaults.removeObject(forKey: "usage." + id.uuidString)
         defaults.removeObject(forKey: "night." + id.uuidString)
         defaults.removeObject(forKey: "fingerprint." + id.uuidString)
+        defaults.removeObject(forKey: "tally." + id.uuidString)
         for reminder in Reminder.allCases.map(\.rawValue) {
             defaults.removeObject(forKey: "reminder.\(reminder).\(id.uuidString)")
         }

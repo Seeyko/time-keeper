@@ -2,14 +2,16 @@
 
 ## Français
 
-Mis à jour le 22 novembre 2026.
+Mis à jour le 29 novembre 2026.
 
 - **Pas de compte, pas de pub.** Tu n'as rien à créer.
-- **Tes apps, tes sites et ton temps restent sur ton iPhone.** Time Keeper utilise le cadre Temps d'écran d'Apple. Apple ne lui montre les apps, les catégories et les sites que tu choisis que sous forme de jetons anonymes. Ni eux, ni tes durées, ni ton temps d'utilisation ne sont envoyés.
+- **Le nom de tes apps et de tes sites reste sur ton iPhone.** Time Keeper utilise le cadre Temps d'écran d'Apple. Apple ne lui montre les apps, les catégories et les sites que tu choisis que sous forme de jetons anonymes. Ni eux, ni les sites que tu tapes, ni le nom de tes limites ne sont envoyés.
 - **Statistiques anonymes.** Pour améliorer l'app, Time Keeper envoie à PostHog, hébergé dans l'Union européenne :
   - les écrans de l'onboarding vus et quittés ;
   - l'écran d'abonnement vu et l'offre choisie ;
   - les achats et les essais ;
+  - tes limites, en chiffres : combien, leur durée, combien d'apps, de catégories et de sites, le verrou, l'heure de début de journée ;
+  - chaque jour, pour chaque limite : si elle a bloqué, à quelle heure, le temps passé sur ses apps (mesuré par paliers), les rappels envoyés et les parenthèses ouvertes ;
   - les avis que tu envoies avec le bouton « Ton avis » : ton texte, et ton e-mail si tu choisis de le donner.
 
   Chaque iPhone a un identifiant aléatoire, sans nom. L'adresse IP est jetée. Rien n'est vendu ni partagé à des fins publicitaires, et rien ne sert à te suivre dans d'autres apps.
@@ -21,14 +23,16 @@ Une question ? Ouvre une demande sur [github.com/Seeyko/time-keeper/issues](http
 
 ## English
 
-Updated November 22, 2026.
+Updated November 29, 2026.
 
 - **No account, no ads.** Nothing to create.
-- **Your apps, websites and time stay on your iPhone.** Time Keeper uses Apple's Screen Time framework. Apple only shows it the apps, categories and websites you choose as anonymous tokens. Neither they, nor your limits, nor your usage time are ever sent.
+- **The names of your apps and websites stay on your iPhone.** Time Keeper uses Apple's Screen Time framework. Apple only shows it the apps, categories and websites you choose as anonymous tokens. Neither they, nor the websites you type, nor the names of your limits are ever sent.
 - **Anonymous statistics.** To improve the app, Time Keeper sends to PostHog, hosted in the European Union:
   - the onboarding screens seen and left;
   - the subscription screen seen and the plan chosen;
   - purchases and trials;
+  - your limits, as numbers: how many, their length, how many apps, categories and websites, the lock, the start of your day;
+  - each day, for each limit: whether it blocked, at what time, the time spent on its apps (measured in steps), the reminders sent and the breaks opened;
   - the feedback you send with the "Ton avis" button: your text, and your email if you choose to give it.
 
   Each iPhone has a random identifier, with no name. The IP address is discarded. Nothing is sold or shared for advertising, and nothing is used to track you across other apps.

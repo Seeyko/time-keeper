@@ -19,6 +19,10 @@ struct TimeKeeperApp: App {
         demo: ["-demo", "-onboarding"].contains(where: ProcessInfo.processInfo.arguments.contains)
     )
 
+    init() {
+        Analytics.start()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -60,7 +64,7 @@ struct RootView: View {
         .task { await store.refresh() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
-                Analytics.capture("app_opened")
+                Analytics.capture("app_opened", person: RulesStats.person(model.active))
                 model.refresh()
                 pass.refresh()
                 Task { await store.refresh() }
@@ -116,7 +120,7 @@ final class AppModel: ObservableObject {
     }
 
     func applyOnboarding(_ rules: Rules) {
-        save(rules)
+        save(rules, source: "onboarding")
     }
 
     func finishOnboarding() {
@@ -135,6 +139,8 @@ final class AppModel: ObservableObject {
         guard AuthorizationCenter.shared.authorizationStatus == .approved else { return }
         Engine.applyPendingIfDue()
         state = SharedStorage.load()
+        Daily.roll(state.active)
+        Analytics.flush()
         if !state.active.groups.isEmpty { Reminder.requestPermission() }
         refreshNotificationStatus()
     }
@@ -142,8 +148,19 @@ final class AppModel: ObservableObject {
     private func refreshNotificationStatus() {
         UNUserNotificationCenter.current().getNotificationSettings { settings in
             let denied = settings.authorizationStatus == .denied
-            Task { @MainActor in self.notificationsDenied = denied }
+            let allowed = settings.authorizationStatus == .authorized && settings.timeSensitiveSetting != .disabled
+            Task { @MainActor in
+                self.notificationsDenied = denied
+                AppModel.trackNotifications(allowed)
+            }
         }
+    }
+
+    private static func trackNotifications(_ allowed: Bool) {
+        let key = "analytics.notifications.v1"
+        guard UserDefaults.standard.object(forKey: key) as? Bool != allowed else { return }
+        UserDefaults.standard.set(allowed, forKey: key)
+        Analytics.capture("$set", person: ["notifications": allowed])
     }
 
     func setReminders(_ settings: ReminderSettings) {
@@ -151,18 +168,32 @@ final class AppModel: ObservableObject {
         if demo { return }
         SharedStorage.reminderSettings = settings
         Engine.sync(state.active)
+        let person: [String: Any] = ["rappel_moitie": settings.atHalf, "rappel_avant_min": settings.minutesBefore]
+        Analytics.capture("reminder_settings_changed", ["at_half": settings.atHalf, "minutes_before": settings.minutesBefore], person: person)
     }
 
     @discardableResult
-    func save(_ rules: Rules) -> SaveOutcome {
+    func save(_ rules: Rules, source: String? = "app") -> SaveOutcome {
         if demo {
             state = Engine.plan(state, draft: rules, now: Date())
             if let date = state.pendingEffective, state.pending != nil { return .delayed(until: date) }
             return .immediate
         }
+        let before = state.draft
         let outcome = Engine.save(draft: rules)
         state = SharedStorage.load()
+        if let source { track(from: before, to: state.draft, outcome: outcome, source: source) }
         return outcome
+    }
+
+    private func track(from old: Rules, to new: Rules, outcome: SaveOutcome, source: String) {
+        let delayed = outcome != .immediate
+        for change in RulesStats.changes(from: old, to: new) {
+            var props = change.properties
+            props["delayed"] = delayed
+            props["source"] = source
+            Analytics.capture(change.event, props, person: RulesStats.person(state.active))
+        }
     }
 
     func upsert(_ group: LimitGroup) -> SaveOutcome {
@@ -206,7 +237,9 @@ final class AppModel: ObservableObject {
     }
 
     func cancelPending() {
-        save(active)
+        guard state.pending != nil else { return }
+        save(active, source: nil)
+        Analytics.capture("change_cancelled")
     }
 
     func isBlockedToday(_ id: UUID) -> Bool {

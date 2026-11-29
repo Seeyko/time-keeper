@@ -45,7 +45,11 @@ struct PassSheet: View {
         .sensoryFeedback(.impact(weight: .medium), trigger: airlockEnd) { _, end in end != nil }
         .sensoryFeedback(.success, trigger: opened)
         .sensoryFeedback(.error, trigger: failed) { _, now in now }
-        .onAppear(perform: stageCapture)
+        .onAppear {
+            stageCapture()
+            let verdict = pass.availability(blocked: !blocked.isEmpty, dayStart: model.active.dayStart)
+            Analytics.capture("pass_sheet_viewed", ["availability": verdict.label, "blocked_limits": blocked.count, "stock": pass.stock])
+        }
     }
 
     private func secondsLeft(_ now: Date) -> Int? {
@@ -212,12 +216,14 @@ struct PassSheet: View {
     private func start() {
         guard target != nil else { return }
         failed = false
+        Analytics.capture("pass_airlock_started", ["stock": pass.stock])
         withAnimation(motion) { airlockEnd = pass.now.addingTimeInterval(Policy.passAirlock) }
     }
 
     private func cancel() {
         guard !opening else { return }
         cancelled += 1
+        Analytics.capture("pass_airlock_cancelled", ["seconds_left": secondsLeft(pass.now) ?? 0])
         frozenAt = nil
         withAnimation(motion) { airlockEnd = nil }
     }
