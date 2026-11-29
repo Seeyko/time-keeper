@@ -1,6 +1,7 @@
 import SwiftUI
 import FamilyControls
 import UserNotifications
+import StoreKit
 
 @main
 struct TimeKeeperApp: App {
@@ -33,6 +34,7 @@ struct RootView: View {
     @EnvironmentObject private var pass: PassModel
     @ObservedObject private var auth = AuthorizationCenter.shared
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         Group {
@@ -61,12 +63,26 @@ struct RootView: View {
                 model.refresh()
                 pass.refresh()
                 Task { await store.refresh() }
+                askForReview()
             }
         }
     }
 }
 
 extension RootView {
+    private func askForReview() {
+        guard !model.demo, model.hasOnboarded, store.access == .granted else { return }
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        let blocked = model.active.groups.contains { model.isBlockedToday($0.id) }
+        var ask = ReviewAsk.load()
+        ask.record(day: SharedStorage.todayKey(), blocked: blocked)
+        if ask.shouldAsk(version: version, blockedNow: blocked) {
+            ask.askedVersion = version
+            requestReview()
+        }
+        ask.save()
+    }
+
     private func stageCapture() {
         let arguments = ProcessInfo.processInfo.arguments
         guard pass.demo, let group = model.active.groups.first else { return }
