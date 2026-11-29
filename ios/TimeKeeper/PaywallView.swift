@@ -35,7 +35,7 @@ struct PaywallView: View {
                             PlanRow(
                                 plan: option,
                                 price: store.price(option),
-                                badge: option == .yearly && store.trialEligible ? "\(Plan.trialDays) jours offerts" : nil,
+                                badge: option == .yearly && store.trialEligible ? String(localized: "\(Plan.trialDays) jours offerts") : nil,
                                 selected: plan == option,
                                 selection: selection
                             ) {
@@ -108,9 +108,9 @@ struct PaywallView: View {
 
 private struct TrialTimeline: View {
     private let steps = [
-        ("Aujourd'hui", "Gratuit"),
-        ("Jour \(Plan.trialReminderDay)", "Rappel"),
-        ("Jour \(Plan.trialDays)", "Premier paiement"),
+        (String(localized: "Aujourd'hui"), String(localized: "Gratuit")),
+        (String(localized: "Jour \(Plan.trialReminderDay)"), String(localized: "Rappel")),
+        (String(localized: "Jour \(Plan.trialDays)"), String(localized: "Premier paiement")),
     ]
 
     var body: some View {

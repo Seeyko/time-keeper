@@ -76,7 +76,7 @@ struct PassSheet: View {
         let listing = choosing && verdict == .available
         let tokenFace = face(verdict: verdict, now: now)
         let heading: String = title(verdict: verdict, left: left, until: until)
-        let spoken: String = left.map { "Ouverture dans \($0) secondes" } ?? heading
+        let spoken: String = left.map { String(localized: "Ouverture dans \($0) secondes") } ?? heading
         let headingFont: Font = left == nil ? .title.bold() : .system(size: 72, weight: .bold, design: .rounded)
         let headingColor: Color = failed && listing ? Theme.blocked : Theme.ink
         return VStack(spacing: 0) {
@@ -168,7 +168,7 @@ struct PassSheet: View {
         } label: {
             HStack {
                 Label {
-                    Text(group.name.isEmpty ? "Sans nom" : group.name)
+                    Text(group.name.isEmpty ? String(localized: "Sans nom") : group.name)
                 } icon: {
                     Tile(glyph: .lock, tint: .red)
                 }
@@ -202,14 +202,14 @@ struct PassSheet: View {
 
     private func title(verdict: PassAvailability, left: Int?, until: Date?) -> String {
         if let left { return "\(left)" }
-        if let until { return "Ouvert jusqu’à \(until.passTime)" }
+        if let until { return String(localized: "Ouvert jusqu’à \(until.passTime)") }
         switch verdict {
-        case .night: return "Pas entre 22 h et 6 h."
-        case .usedToday: return "Déjà utilisée aujourd’hui."
-        case .nothingBlocked, .suspended: return "Rien n’est bloqué."
-        case .empty(let next): return "Prochaine le \(next.passDay)"
-        case .clockMoved: return "Remets l’heure automatique."
-        case .available, .open: return failed ? "Pas ouvert. Réessaie." : "Ouvrir une parenthèse"
+        case .night: return String(localized: "Pas entre 22 h et 6 h.")
+        case .usedToday: return String(localized: "Déjà utilisée aujourd’hui.")
+        case .nothingBlocked, .suspended: return String(localized: "Rien n’est bloqué.")
+        case .empty(let next): return String(localized: "Prochaine le \(next.passDay)")
+        case .clockMoved: return String(localized: "Remets l’heure automatique.")
+        case .available, .open: return failed ? String(localized: "Pas ouvert. Réessaie.") : String(localized: "Ouvrir une parenthèse")
         }
     }
 
@@ -278,16 +278,14 @@ struct PassSheet: View {
 extension PassReminder {
     var label: String {
         switch self {
-        case .minuteBefore: "1 min avant"
-        case .atEnd: "À la fin"
-        case .never: "Jamais"
+        case .minuteBefore: String(localized: "1 min avant")
+        case .atEnd: String(localized: "À la fin")
+        case .never: String(localized: "Jamais")
         }
     }
 }
 
 extension Date {
-    private static let french = Locale(identifier: "fr_FR")
-
-    var passTime: String { formatted(.dateTime.hour().minute().locale(Date.french)) }
-    var passDay: String { formatted(.dateTime.day().month(.abbreviated).locale(Date.french)) }
+    var passTime: String { formatted(.dateTime.hour().minute()) }
+    var passDay: String { formatted(.dateTime.day().month(.abbreviated)) }
 }

@@ -13,8 +13,8 @@ enum Plan: String, CaseIterable, Identifiable, Sendable {
 
     var name: String {
         switch self {
-        case .yearly: "1 an"
-        case .lifetime: "À vie"
+        case .yearly: String(localized: "1 an")
+        case .lifetime: String(localized: "À vie")
         }
     }
 
@@ -26,13 +26,13 @@ enum Plan: String, CaseIterable, Identifiable, Sendable {
     }
 
     func cta(trial: Bool) -> String {
-        self == .yearly && trial ? "Essayer \(Plan.trialDays) jours gratuits" : "Continuer"
+        self == .yearly && trial ? String(localized: "Essayer \(Plan.trialDays) jours gratuits") : String(localized: "Continuer")
     }
 
     func terms(price: String, trial: Bool) -> String {
         switch self {
-        case .yearly: trial ? "Puis \(price) par an. Annulable à tout moment." : "\(price) par an. Annulable à tout moment."
-        case .lifetime: "\(price) une seule fois. Aucun abonnement."
+        case .yearly: trial ? String(localized: "Puis \(price) par an. Annulable à tout moment.") : String(localized: "\(price) par an. Annulable à tout moment.")
+        case .lifetime: String(localized: "\(price) une seule fois. Aucun abonnement.")
         }
     }
 }
@@ -202,8 +202,8 @@ final class Store: ObservableObject {
 
     private func scheduleTrialReminder(from start: Date) {
         let content = UNMutableNotificationContent()
-        content.title = "Ton essai finit dans \(Plan.trialDays - Plan.trialReminderDay) jours"
-        content.body = "Rien à faire pour continuer. Pour arrêter, annule dans les Réglages."
+        content.title = String(localized: "Ton essai finit dans \(Plan.trialDays - Plan.trialReminderDay) jours")
+        content.body = String(localized: "Rien à faire pour continuer. Pour arrêter, annule dans les Réglages.")
         let fire = start.addingTimeInterval(TimeInterval(Plan.trialReminderDay * 86_400))
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(60, fire.timeIntervalSinceNow), repeats: false)
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "trial.end", content: content, trigger: trigger))

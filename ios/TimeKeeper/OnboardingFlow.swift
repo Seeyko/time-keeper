@@ -12,10 +12,10 @@ enum PhoneHours: Int, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .two: "Moins de 2 h"
-        case .four: "2 à 4 h"
-        case .six: "4 à 6 h"
-        case .eight: "Plus de 6 h"
+        case .two: String(localized: "Moins de 2 h")
+        case .four: String(localized: "2 à 4 h")
+        case .six: String(localized: "4 à 6 h")
+        case .eight: String(localized: "Plus de 6 h")
         }
     }
 
@@ -38,10 +38,10 @@ enum OnboardingGoal: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .social: "Réseaux sociaux"
-        case .video: "Vidéos"
-        case .games: "Jeux"
-        case .site: "Un site"
+        case .social: String(localized: "Réseaux sociaux")
+        case .video: String(localized: "Vidéos")
+        case .games: String(localized: "Jeux")
+        case .site: String(localized: "Un site")
         }
     }
 }
@@ -153,7 +153,7 @@ struct OnboardingFlow: View {
     private var welcome: some View {
         VStack(spacing: 20) {
             Spacer()
-            Owl(name: "owl-garde", label: "Le hibou de Time Keeper croise les ailes", height: 190)
+            Owl(name: "owl-garde", label: String(localized: "Le hibou de Time Keeper croise les ailes"), height: 190)
             Text("Ta limite va enfin tenir.")
                 .font(Theme.title)
                 .multilineTextAlignment(.center)
@@ -163,7 +163,7 @@ struct OnboardingFlow: View {
 
     private var hoursStep: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Ton temps d'écran par jour ?")
+            StepTitle(String(localized: "Ton temps d'écran par jour ?"))
                 .padding(.bottom, 12)
             ForEach(PhoneHours.allCases) { option in
                 Choice(label: option.label, on: hours == option) { hours = option }
@@ -185,7 +185,7 @@ struct OnboardingFlow: View {
 
     private var how: some View {
         VStack(spacing: 18) {
-            StepTitle("Temps fini, app fermée.")
+            StepTitle(String(localized: "Temps fini, app fermée."))
                 .padding(.top, 8)
             ShieldPreview()
             Spacer(minLength: 0)
@@ -194,7 +194,7 @@ struct OnboardingFlow: View {
 
     private var goalsStep: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Ce qui te prend le plus ?")
+            StepTitle(String(localized: "Ce qui te prend le plus ?"))
                 .padding(.bottom, 12)
             ForEach(OnboardingGoal.allCases) { option in
                 Choice(label: option.label, on: goal == option) { goal = option }
@@ -204,7 +204,7 @@ struct OnboardingFlow: View {
 
     private var access: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Autorise Temps d'écran.")
+            StepTitle(String(localized: "Autorise Temps d'écran."))
             if requesting {
                 ProgressView()
                     .padding(.top, 8)
@@ -221,7 +221,7 @@ struct OnboardingFlow: View {
 
     private var apps: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Quelles apps ?")
+            StepTitle(String(localized: "Quelles apps ?"))
             Spacer()
             if appsChosen && !model.demo {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 18) {
@@ -271,9 +271,9 @@ struct OnboardingFlow: View {
 
     private var minutesStep: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Combien par jour ?", line: "Allonger prend 24 h.")
+            StepTitle(String(localized: "Combien par jour ?"), line: String(localized: "Allonger prend 24 h."))
             Spacer()
-            ValueStepper(value: formatMinutes(minutes), lessLabel: "Moins 5 minutes", moreLabel: "Plus 5 minutes") {
+            ValueStepper(value: formatMinutes(minutes), lessLabel: String(localized: "Moins 5 minutes"), moreLabel: String(localized: "Plus 5 minutes")) {
                 minutes = max(Policy.minutesRange.lowerBound, minutes - 5)
             } more: {
                 minutes = min(Policy.minutesRange.upperBound, minutes + 5)
@@ -284,7 +284,7 @@ struct OnboardingFlow: View {
 
     private var siteStep: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StepTitle("Quel site ?")
+            StepTitle(String(localized: "Quel site ?"))
                 .padding(.bottom, 12)
             TextField("youtube.com", text: $site)
                 .textInputAutocapitalization(.never)
@@ -307,7 +307,7 @@ struct OnboardingFlow: View {
     private var notifyStep: some View {
         VStack(spacing: 16) {
             Spacer()
-            Owl(name: "owl-patient", label: "Le hibou attend, assis sur sa montre", height: 190)
+            Owl(name: "owl-patient", label: String(localized: "Le hibou attend, assis sur sa montre"), height: 190)
             Text("Je te préviens avant la fin.")
                 .font(Theme.heading)
                 .multilineTextAlignment(.center)
@@ -318,7 +318,7 @@ struct OnboardingFlow: View {
     private var lockStep: some View {
         VStack(spacing: 16) {
             Spacer()
-            Owl(name: "owl-cadenas", label: "Le hibou tient un cadenas", height: 190)
+            Owl(name: "owl-cadenas", label: String(localized: "Le hibou tient un cadenas"), height: 190)
             Text("Interdis de supprimer des apps.")
                 .font(Theme.heading)
                 .multilineTextAlignment(.center)
@@ -328,7 +328,7 @@ struct OnboardingFlow: View {
 
     private var ready: some View {
         VStack(spacing: 14) {
-            Owl(name: "owl-lit", label: "Le hibou lit un livre", height: 150)
+            Owl(name: "owl-lit", label: String(localized: "Le hibou lit un livre"), height: 150)
                 .padding(.top, 28)
             Text("Ton temps te revient.")
                 .font(Theme.heading)
@@ -352,9 +352,9 @@ struct OnboardingFlow: View {
     private var summary: [SummaryRow] {
         var rows: [SummaryRow] = []
         if goal != .site { rows.append(SummaryRow(label: limitName, value: formatMinutes(minutes))) }
-        if goal == .site, let domain = Rules.normalizeDomain(site) { rows.append(SummaryRow(label: domain, value: "Bloqué")) }
-        rows.append(SummaryRow(label: "Remise à zéro", value: dayStart.label))
-        if lock { rows.append(SummaryRow(label: "Suppression d'apps", value: "Verrouillée")) }
+        if goal == .site, let domain = Rules.normalizeDomain(site) { rows.append(SummaryRow(label: domain, value: String(localized: "Bloqué"))) }
+        rows.append(SummaryRow(label: String(localized: "Remise à zéro"), value: dayStart.label))
+        if lock { rows.append(SummaryRow(label: String(localized: "Suppression d'apps"), value: String(localized: "Verrouillée"))) }
         return rows
     }
 
@@ -386,13 +386,13 @@ struct OnboardingFlow: View {
 
     private var cta: String {
         switch step {
-        case .welcome: "Commencer"
-        case .how: replay ? "OK" : "Poser ma limite"
-        case .access: requesting ? "Un instant…" : "Autoriser"
-                case .notify: "Me prévenir"
-        case .site: "Bloquer ce site"
-        case .lock: "Verrouiller"
-        default: "Continuer"
+        case .welcome: String(localized: "Commencer")
+        case .how: replay ? String(localized: "OK") : String(localized: "Poser ma limite")
+        case .access: requesting ? String(localized: "Un instant…") : String(localized: "Autoriser")
+                case .notify: String(localized: "Me prévenir")
+        case .site: String(localized: "Bloquer ce site")
+        case .lock: String(localized: "Verrouiller")
+        default: String(localized: "Continuer")
         }
     }
 

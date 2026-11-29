@@ -27,7 +27,7 @@ struct FeedbackView: View {
             Group {
                 Section {
                     Picker("C'est à propos de…", selection: $topic) {
-                        ForEach(Topic.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(Topic.allCases) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
                     }
                     .sensoryFeedback(.selection, trigger: topic)
                 }

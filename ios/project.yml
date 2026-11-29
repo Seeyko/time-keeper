@@ -29,12 +29,15 @@ targets:
     scheme:
       testTargets: [TimeKeeperTests]
       storeKitConfiguration: TimeKeeper.storekit
+      language: fr
+      region: FR
     info:
       path: TimeKeeper/Info.plist
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Time Keeper
+        CFBundleLocalizations: [fr, en]
         AppGroupID: $(APP_GROUP_ID)
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
@@ -96,7 +99,7 @@ targets:
   TimeKeeperShieldConfig:
     type: app-extension
     platform: iOS
-    sources: [TimeKeeperShieldConfig]
+    sources: [TimeKeeperShieldConfig, Shared/Localizable.xcstrings]
     info:
       path: TimeKeeperShieldConfig/Info.plist
       properties:
