@@ -50,6 +50,19 @@ enum PassAvailability: Equatable, Sendable {
     case empty(next: Date)
     case clockMoved
     case suspended
+
+    var label: String {
+        switch self {
+        case .available: "available"
+        case .open: "open"
+        case .night: "night"
+        case .usedToday: "used_today"
+        case .nothingBlocked: "nothing_blocked"
+        case .empty: "empty"
+        case .clockMoved: "clock_moved"
+        case .suspended: "suspended"
+        }
+    }
 }
 
 enum PassError: Error, Equatable {

@@ -8,6 +8,7 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         super.intervalDidStart(for: activity)
         Engine.closePassIfDue()
         guard let id = LimitGroup.id(from: activity) else { return }
+        defer { roll() }
         if SharedStorage.isShieldedToday(id) {
             reapply(id)
         } else {
@@ -50,6 +51,8 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
             let settings = SharedStorage.reminderSettings
             if reminder.minutesUsed(of: group.minutes, settings: settings) != nil && !SharedStorage.isShieldedToday(id) && SharedStorage.claimReminderToday(reminder.rawValue, for: id) {
                 reminder.post(for: group, settings: settings)
+                track(signal, event: event, group: group, rules: rules, night: night != nil, posted: reminder)
+                return
             }
         case .used(let minutes):
             SharedStorage.recordUsage(minutes, for: id, day: today)
@@ -58,6 +61,48 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
             SharedStorage.markShieldedToday(id)
             if SharedStorage.activePass?.groupID != id { Shield.apply(group) }
         }
+        track(signal, event: event, group: group, rules: rules, night: night != nil, posted: nil)
+    }
+
+    private func track(_ signal: LimitSignal, event: DeviceActivityEvent.Name, group: LimitGroup, rules: Rules, night: Bool, posted: Reminder?) {
+        let settings = SharedStorage.reminderSettings
+        let used = Daily.minutes(for: signal, event: event, group: group, settings: settings) ?? 0
+        let extra = signal == .limit ? LimitGroup.limitExtra(event) : 0
+        let passOpen = SharedStorage.activePass?.groupID == group.id
+        let (before, after) = Daily.note(group, rules: rules) { tally in
+            tally.used = max(tally.used, used)
+            if posted != nil { tally.reminders += 1 }
+            if signal == .limit {
+                if tally.reachedAt == nil { tally.reachedAt = Date() }
+                tally.overrun = max(tally.overrun, extra)
+            }
+        }
+        var props = RulesStats.describe(group)
+        props["night"] = night
+        props["hour"] = Calendar.current.component(.hour, from: Date())
+        if let posted {
+            props["kind"] = posted.rawValue
+            props["minutes_left"] = group.minutes - used
+            Telemetry.record("limit_reminder_sent", props)
+        }
+        if signal == .limit, before.reachedAt == nil {
+            props["used_before"] = before.used
+            props["pass_open"] = passOpen
+            Telemetry.record("limit_reached", props, person: ["deja_bloque": true])
+        }
+        if signal == .limit, extra >= Policy.overrunAlert, after.overrun > before.overrun {
+            props["overrun_minutes"] = extra
+            props["pass_open"] = passOpen
+            props["passes_today"] = after.passes
+            props["shielded"] = SharedStorage.isShieldedToday(group.id)
+            Telemetry.record("limit_overrun", props)
+        }
+        Telemetry.flush(wait: 5)
+    }
+
+    private func roll() {
+        Daily.roll(SharedStorage.load().active)
+        Telemetry.flush(wait: 5)
     }
 
     private func reapply(_ id: UUID) {
