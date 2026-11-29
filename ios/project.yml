@@ -29,6 +29,8 @@ targets:
     scheme:
       testTargets: [TimeKeeperTests]
       storeKitConfiguration: TimeKeeper.storekit
+      language: fr
+      region: FR
     info:
       path: TimeKeeper/Info.plist
       properties:
