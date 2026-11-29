@@ -268,7 +268,6 @@ final class AppModel: ObservableObject {
         ]
         rules.blockedDomains = ["youtube.com", "instagram.com", "tiktok.com"]
         rules.denyAppRemoval = true
-        rules.dayStart = DayStart(hour: 4, minute: 0)
         return TimeKeeperState(active: rules)
     }
 }
