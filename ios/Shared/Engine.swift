@@ -94,7 +94,11 @@ enum Engine {
         let openID = SharedStorage.activePass?.groupID
 
         for group in rules.groups {
-            if SharedStorage.isShieldedToday(group.id), group.id != openID { Shield.apply(group) }
+            if SharedStorage.isShieldedToday(group.id) {
+                if group.id != openID { Shield.apply(group) }
+            } else {
+                Shield.clear(group.id)
+            }
             arm(group, rules: rules, center: center, daily: true)
         }
 
@@ -217,7 +221,7 @@ enum Engine {
             return
         }
         let reminders = SharedStorage.reminderSettings
-        let base = "v2|\(reminders.fingerprint)|\(rules.dayStart.label)|\(group.minutes)|\(selectionFingerprint(group))"
+        let base = "v3|\(reminders.fingerprint)|\(rules.dayStart.label)|\(group.minutes)|\(selectionFingerprint(group))"
         let day = rules.dayStart.dayKey(for: now)
         let fp = base + "|" + day
         let stored = SharedStorage.fingerprint(group.id)
@@ -235,7 +239,7 @@ enum Engine {
             SharedStorage.setFingerprint(fp, for: group.id)
             center.stopMonitoring([group.activityName])
             do {
-                try center.startMonitoring(group.activityName, during: schedule, events: group.events(plan))
+                try center.startMonitoring(group.activityName, during: schedule, events: group.events(LimitGroup.fitting(plan, within: rules.dayStart.dayMinutes)))
             } catch {
                 SharedStorage.setFingerprint(nil, for: group.id)
                 NSLog("TimeKeeper startMonitoring \(group.name): \(error)")

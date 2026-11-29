@@ -18,11 +18,14 @@ enum Policy {
     static let passZoneQuarantine: TimeInterval = 24 * 60 * 60
     static let passMonitorWindow: TimeInterval = 15 * 60
     static let minimumInterval: TimeInterval = 15 * 60
-    static let thresholdBackups = [1, 3, 10, 30, 60, 120]
+    static let thresholdBackups = [1, 3, 10, 60]
     static let overrunAlert = 10
-    static let checkpointCount = 20
+    static let checkpointCount = 8
+    static let maxActivities = 20
+    static let maxGroups = 9
     static let clockTolerance: TimeInterval = 5 * 60
     static let rearmMargin: TimeInterval = 5 * 60
+    static let sessionBreak: TimeInterval = 1.5
     static let latestDayStart = DayStart(hour: 23, minute: 30)
 }
 
@@ -37,6 +40,8 @@ struct DayStart: Codable, Equatable, Sendable {
     var intervalEnd: DateComponents { DateComponents(hour: 23, minute: 59, second: 59) }
 
     var spansMidnight: Bool { hour != 0 || minute != 0 }
+
+    var dayMinutes: Int { Int((86_400 - secondsFromMidnight) / 60) }
 
     var clamped: DayStart {
         secondsFromMidnight > Policy.latestDayStart.secondsFromMidnight ? Policy.latestDayStart : self
@@ -93,6 +98,10 @@ struct LimitGroup: Codable, Identifiable {
         var plan: [String: Int] = [:]
         for used in stride(from: step, to: minutes, by: step) { plan[checkpointPrefix + String(used)] = used }
         return plan
+    }
+
+    static func fitting(_ plan: [String: Int], within minutes: Int) -> [String: Int] {
+        plan.filter { $0.value > 0 && $0.value <= minutes }
     }
 
     func events(_ plan: [String: Int]) -> [DeviceActivityEvent.Name: DeviceActivityEvent] {

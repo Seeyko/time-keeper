@@ -20,25 +20,6 @@ enum LimitSignal: Equatable {
     }
 }
 
-struct NightWindow: Equatable {
-    var day: String
-    var midnight: Date
-    var start: Date
-    var end: Date
-
-    static func current(dayStart: DayStart, now: Date, calendar: Calendar = .current) -> NightWindow? {
-        guard dayStart.spansMidnight else { return nil }
-        let day = dayStart.dayKey(for: now, calendar: calendar)
-        let logicalDate = now.addingTimeInterval(-dayStart.secondsFromMidnight)
-        guard let next = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: logicalDate)) else { return nil }
-        let midnight = calendar.startOfDay(for: next)
-        guard let dayEnd = calendar.date(bySettingHour: dayStart.hour, minute: dayStart.minute, second: 0, of: midnight) else { return nil }
-        let start = max(midnight, now)
-        let end = max(dayEnd, start.addingTimeInterval(Policy.minimumInterval)).addingTimeInterval(-1)
-        return NightWindow(day: day, midnight: midnight, start: start, end: end)
-    }
-}
-
 enum Night {
     static let prefix = "night."
 
@@ -50,48 +31,55 @@ enum Night {
         return UUID(uuidString: String(raw.dropFirst(prefix.count)))
     }
 
+    static func minutes(dayStart: DayStart) -> Int {
+        Int(dayStart.secondsFromMidnight / 60)
+    }
+
+    static func isMonitored(dayStart: DayStart) -> Bool {
+        dayStart.secondsFromMidnight >= Policy.minimumInterval
+    }
+
+    static func intervalEnd(dayStart: DayStart) -> DateComponents {
+        let end = Int(dayStart.secondsFromMidnight) - 1
+        return DateComponents(hour: end / 3600, minute: (end % 3600) / 60, second: end % 60)
+    }
+
     static func remaining(limit: Int, used: Int) -> Int {
         max(1, limit - used)
     }
 
     static func arm(_ group: LimitGroup, rules: Rules, center: DeviceActivityCenter = DeviceActivityCenter(), now: Date = Date()) {
         let name = activityName(group.id)
-        guard !group.isEmpty, let window = NightWindow.current(dayStart: rules.dayStart, now: now) else {
+        guard !group.isEmpty, isMonitored(dayStart: rules.dayStart) else {
             center.stopMonitoring([name])
             SharedStorage.setNight(nil, for: group.id)
             return
         }
-        let used = SharedStorage.usage(for: group.id, day: window.day)
+        let day = rules.dayStart.dayKey(for: now)
+        let used = SharedStorage.usage(for: group.id, day: day)
         let remaining = remaining(limit: group.minutes, used: used)
         let reminders = SharedStorage.reminderSettings
-        let fp = "\(window.day)|\(remaining)|\(reminders.fingerprint)|\(Engine.selectionFingerprint(group))"
+        let fp = "v3|\(day)|\(remaining)|\(reminders.fingerprint)|\(rules.dayStart.label)|\(Engine.selectionFingerprint(group))"
         if center.activities.contains(name), SharedStorage.night(group.id)?.fingerprint == fp { return }
 
         var plan = LimitGroup.thresholdPlan(remaining: remaining)
         plan.merge(Reminder.plan(limit: group.minutes, settings: reminders, alreadyUsed: used)) { first, _ in first }
-        let events = group.events(plan)
-        let parts: Set<Calendar.Component> = [.year, .month, .day, .hour, .minute, .second]
-        let calendar = Calendar.current
-        center.stopMonitoring([name])
-        for start in window.start > window.midnight ? [window.midnight, window.start] : [window.start] {
-            let schedule = DeviceActivitySchedule(
-                intervalStart: calendar.dateComponents(parts, from: start),
-                intervalEnd: calendar.dateComponents(parts, from: window.end),
-                repeats: false
-            )
-            do {
-                try center.startMonitoring(name, during: schedule, events: events)
-                SharedStorage.setNight(NightRecord(day: window.day, fingerprint: fp), for: group.id)
-                return
-            } catch {
-                NSLog("TimeKeeper startMonitoring night \(group.name): \(error)")
-            }
+        let schedule = DeviceActivitySchedule(
+            intervalStart: DateComponents(hour: 0, minute: 0, second: 0),
+            intervalEnd: intervalEnd(dayStart: rules.dayStart),
+            repeats: true
+        )
+        SharedStorage.setNight(NightRecord(fingerprint: fp), for: group.id)
+        do {
+            try center.startMonitoring(name, during: schedule, events: group.events(LimitGroup.fitting(plan, within: minutes(dayStart: rules.dayStart))))
+        } catch {
+            SharedStorage.setNight(nil, for: group.id)
+            NSLog("TimeKeeper startMonitoring night \(group.name): \(error)")
         }
     }
 }
 
 struct NightRecord: Codable, Equatable {
-    var day: String
     var fingerprint: String
 }
 

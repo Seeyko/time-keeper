@@ -7,16 +7,24 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     override func intervalDidStart(for activity: DeviceActivityName) {
         super.intervalDidStart(for: activity)
         Engine.closePassIfDue()
+        if let id = Night.groupID(from: activity) {
+            if !SharedStorage.isShieldedToday(id), nightLimitReachable(id) {
+                breakSession(id)
+                Shield.clear(id)
+            }
+            return
+        }
         guard let id = LimitGroup.id(from: activity) else { return }
         defer { roll() }
         if SharedStorage.isShieldedToday(id) {
             reapply(id)
         } else {
-            Shield.clear(id)
             if SharedStorage.activePass?.groupID == id {
                 PassReminder.cancel()
                 Engine.closePass(of: id)
             }
+            if !SharedStorage.load().active.dayStart.spansMidnight { breakSession(id) }
+            Shield.clear(id)
         }
         armNight(id)
     }
@@ -44,7 +52,6 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         let rules = SharedStorage.load().active
         guard let group = rules.groups.first(where: { $0.id == id }) else { return }
         let today = SharedStorage.todayKey()
-        if night != nil, SharedStorage.night(id)?.day != today { return }
 
         switch signal {
         case .reminder(let reminder):
@@ -109,6 +116,20 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         guard !SharedStorage.suspended, SharedStorage.activePass?.groupID != id,
               let group = SharedStorage.load().active.groups.first(where: { $0.id == id }) else { return }
         Shield.apply(group)
+    }
+
+    private func nightLimitReachable(_ id: UUID) -> Bool {
+        let rules = SharedStorage.load().active
+        guard let group = rules.groups.first(where: { $0.id == id }) else { return false }
+        let used = SharedStorage.usage(for: id, day: SharedStorage.todayKey())
+        return Night.remaining(limit: group.minutes, used: used) <= Night.minutes(dayStart: rules.dayStart)
+    }
+
+    private func breakSession(_ id: UUID) {
+        guard !SharedStorage.suspended, SharedStorage.activePass?.groupID != id,
+              let group = SharedStorage.load().active.groups.first(where: { $0.id == id }) else { return }
+        Shield.apply(group)
+        Thread.sleep(forTimeInterval: Policy.sessionBreak)
     }
 
     private func armNight(_ id: UUID) {
