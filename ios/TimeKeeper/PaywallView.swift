@@ -119,11 +119,11 @@ private struct TrialTimeline: View {
                 HStack(alignment: .top, spacing: 14) {
                     VStack(spacing: 0) {
                         Circle()
-                            .fill(index == 0 ? Theme.accent : Theme.hairline)
+                            .fill(index == 0 ? Theme.accent : Theme.track)
                             .frame(width: 12, height: 12)
                             .padding(.top, 4)
                         if index < steps.count - 1 {
-                            Rectangle().fill(Theme.hairline).frame(width: 2).frame(minHeight: 30)
+                            Rectangle().fill(Theme.track).frame(width: 2).frame(minHeight: 30)
                         }
                     }
                     VStack(alignment: .leading, spacing: 2) {

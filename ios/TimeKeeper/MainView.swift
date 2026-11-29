@@ -90,7 +90,7 @@ struct MainView: View {
                                 GroupEditorView(group: group, isNew: false)
                             } label: {
                                 GroupRow(group: group,
-                                         blockedUntil: model.isBlockedToday(group.id) && !pass.isOpen(group.id) ? model.active.dayStart.label : nil,
+                                         blockedUntil: model.isBlockedToday(group.id) && !pass.isOpen(group.id) ? model.active.dayStart.shown : nil,
                                          openUntil: pass.isOpen(group.id) ? pass.active?.until : nil,
                                          pending: model.hasPendingChange(group.id))
                             }
@@ -276,5 +276,12 @@ extension View {
         } message: {
             Text("Le \(date.wrappedValue?.formatted(date: .abbreviated, time: .shortened) ?? "").")
         }
+    }
+}
+
+extension DayStart {
+    var shown: String {
+        let date = Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: Date()) ?? Date()
+        return date.formatted(date: .omitted, time: .shortened)
     }
 }

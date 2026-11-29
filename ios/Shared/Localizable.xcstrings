@@ -1541,6 +1541,16 @@
         }
       }
     },
+    "Vidéo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
     "Vidéos": {
       "localizations": {
         "en": {

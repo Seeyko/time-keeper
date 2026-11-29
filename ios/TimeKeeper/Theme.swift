@@ -11,6 +11,7 @@ enum Theme {
     static var pendingGround: Color { dynamic(light: 0xFFF4DE, dark: 0x221808) }
     static var field: Color { dynamic(light: 0xF0F1F4, dark: 0x141A2A) }
     static var accentGround: Color { dynamic(light: 0xEEF2FC, dark: 0x0C2119) }
+    static var track: Color { dynamic(light: 0xD6D9E0, dark: 0x4A5578) }
     static var hairline: Color { dynamic(light: 0xE4E6EB, dark: 0x1E2436, high: (0x8A8F99, 0x5A6380)) }
     static var ground: Color { dynamic(light: .systemGroupedBackground, dark: 0x05070D) }
     static var backdrop: Color { dynamic(light: .systemBackground, dark: 0x05070D) }
