@@ -9,13 +9,16 @@ npm i -g playwright
 export NODE_PATH=$(npm root -g) SCREENS=~/captures
 OUT=~/store/iphone node store/make/render.cjs
 OUT=~/store/ipad node store/make/render.cjs slides-ipad.json
+OUT=~/store/en/iphone node store/make/render.cjs slides-en.json
+OUT=~/store/en/ipad node store/make/render.cjs slides-ipad-en.json
 CLIPS=~/captures/video OUT=~/store/preview.mp4 node store/make/preview.cjs
 ```
 
 La vidéo assemble les enregistrements du simulateur iPhone (`v1-onboarding.mp4`, `v2-accueil.mp4`, `v3-assouplir.mp4`, `v4-sites.mp4`) avec ffmpeg, selon `make/preview.json`.
 
 - `make/slides.json`, `make/slides-ipad.json` : le titre, l'écran et la loupe de chaque capture (`crop` = centre x, centre y, largeur, hauteur en pixels de la capture brute).
-- `make/shield.html` : l'écran de blocage, que le simulateur ne sait pas afficher.
+- `make/slides-en.json`, `make/slides-ipad-en.json` : la version anglaise, sur les captures brutes de `iphone-en/` et `ipad-en/` (app lancée avec `-demo -AppleLanguages (en) -AppleLocale en_US`).
+- `make/shield.html`, `make/shield-en.html` : l'écran de blocage, que le simulateur ne sait pas afficher.
 - `make/fonts` : Instrument Serif (licence OFL).
 - `make/owl` : le hibou dans six poses, détouré.
 
