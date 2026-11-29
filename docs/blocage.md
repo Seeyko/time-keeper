@@ -18,7 +18,7 @@ Sources : documentation Apple (DeviceActivity, ManagedSettings, FamilyControls) 
 | Scénario | Couvert ? | Comment | Niveau de preuve |
 |---|---|---|---|
 | Surveillance qui traverse minuit (début de journée à 4 h) | Oui | Journée jusqu'à 23 h 59, nuit séparée de 0 h au début de journée (`Night`) | Forum 749006, cas du testeur |
-| Session d'app commencée avant minuit, laissée ouverte | Oui | À minuit, si la limite peut tomber dans la nuit, blocage posé 1,5 s puis retiré : la session est coupée (`breakSession`) | Récit du testeur. Effet de la coupure : supposé |
+| Session d'app commencée avant minuit, laissée ouverte | Oui | Début de journée à minuit par défaut : le compteur repart à minuit, rien à couper. Avec un début de journée plus tard, à minuit et seulement si la limite peut tomber dans la nuit, blocage posé 1,5 s puis retiré : la session est coupée (`breakSession`) | Récit du testeur. Effet de la coupure : supposé |
 | Planning avec jour et date qui déclenche mal | Oui | La nuit est un horaire répété sans date | Forums 726331, 749006 |
 | Seuil raté une fois par iOS | Oui | Seuils de secours à +1, +3, +10, +60 min | Forum 737741 |
 | iOS perd des événements quand il y en a trop | Oui | Au plus 14 événements par surveillance (`testFewEventsPerActivity`) | Forum 733402 |
@@ -44,6 +44,6 @@ Sources : documentation Apple (DeviceActivity, ManagedSettings, FamilyControls) 
 
 ## À vérifier sur un vrai iPhone
 
-1. Limite de 5 min, début de journée à 4 h : YouTube lancé à 23 h 55 et laissé tourner après minuit. Il doit bloquer peu après minuit + le temps restant.
+1. Limite de 5 min, début de journée réglé à 4 h : YouTube lancé à 23 h 55 et laissé tourner après minuit. Il doit bloquer peu après minuit + le temps restant.
 2. Même chose en ouvrant YouTube à 0 h 30 seulement.
 3. Avancer l'heure de 6 h une fois bloqué : le blocage doit tenir.

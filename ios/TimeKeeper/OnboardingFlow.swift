@@ -59,7 +59,7 @@ struct OnboardingFlow: View {
     @State private var minutes = 30
     @State private var site = ""
     @State private var siteInvalid = false
-    private let dayStart = DayStart(hour: 4, minute: 0)
+    private let dayStart = DayStart()
     @State private var lock = false
     @State private var hours: PhoneHours = .four
     @State private var requesting = false
