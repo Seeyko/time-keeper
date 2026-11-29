@@ -195,8 +195,8 @@ enum PassReminder: String, Codable, CaseIterable, Sendable {
 
     var notice: (lead: TimeInterval, body: String)? {
         switch self {
-        case .minuteBefore: return (lead: 60, body: "Plus qu'une minute.")
-        case .atEnd: return (lead: 0, body: "C'est refermé.")
+        case .minuteBefore: return (lead: 60, body: String(localized: "Plus qu'une minute."))
+        case .atEnd: return (lead: 0, body: String(localized: "C'est refermé."))
         case .never: return nil
         }
     }

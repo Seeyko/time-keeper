@@ -18,7 +18,7 @@ struct SettingsView: View {
         List {
             Group {
                 Section {
-                    HeaderCard(title: "Réglages", detail: "Version \(version)") {
+                    HeaderCard(title: String(localized: "Réglages"), detail: String(localized: "Version \(version)")) {
                         Image("owl-garde")
                             .resizable()
                             .scaledToFit()
@@ -31,13 +31,13 @@ struct SettingsView: View {
 
                 Section {
                     DatePicker(selection: dayStartBinding, displayedComponents: .hourAndMinute) {
-                        TileLabel("Remise à zéro à", glyph: .reset, tint: .blue)
+                        TileLabel(String(localized: "Remise à zéro à"), glyph: .reset, tint: .blue)
                     }
                     Toggle(isOn: Binding(
                         get: { model.draft.denyAppRemoval },
                         set: { on in handle(model.setDenyAppRemoval(on)) }
                     )) {
-                        TileLabel("Verrouiller la suppression d'apps", glyph: .lock, tint: .gray)
+                        TileLabel(String(localized: "Verrouiller la suppression d'apps"), glyph: .lock, tint: .gray)
                     }
                     .tint(Theme.on)
                 }
@@ -47,7 +47,7 @@ struct SettingsView: View {
                         get: { model.reminders.atHalf },
                         set: { on in var r = model.reminders; r.atHalf = on; model.setReminders(r) }
                     )) {
-                        TileLabel("Me prévenir à la moitié", glyph: .bell, tint: .orange)
+                        TileLabel(String(localized: "Me prévenir à la moitié"), glyph: .bell, tint: .orange)
                     }
                     .tint(Theme.on)
                     Picker(selection: Binding(
@@ -55,10 +55,10 @@ struct SettingsView: View {
                         set: { m in var r = model.reminders; r.minutesBefore = m; model.setReminders(r) }
                     )) {
                         ForEach(ReminderSettings.beforeChoices, id: \.self) { minutes in
-                            Text(minutes == 0 ? "Jamais" : "\(minutes) min").tag(minutes)
+                            Text(minutes == 0 ? String(localized: "Jamais") : "\(minutes) min").tag(minutes)
                         }
                     } label: {
-                        TileLabel("Me prévenir avant la fin", glyph: .clockAlert, tint: .orange)
+                        TileLabel(String(localized: "Me prévenir avant la fin"), glyph: .clockAlert, tint: .orange)
                     }
                     if model.notificationsDenied && (model.reminders.atHalf || model.reminders.minutesBefore > 0) {
                         Button("Autoriser les notifications") {
@@ -70,7 +70,7 @@ struct SettingsView: View {
 
                 Section {
                     Toggle(isOn: $analytics) {
-                        TileLabel("Statistiques anonymes", glyph: .chart, tint: .purple)
+                        TileLabel(String(localized: "Statistiques anonymes"), glyph: .chart, tint: .purple)
                     }
                     .tint(Theme.on)
                     .onChange(of: analytics) { _, on in Analytics.enabled = on }
@@ -78,7 +78,7 @@ struct SettingsView: View {
                         feedback = true
                     } label: {
                         HStack {
-                            TileLabel("Ton avis", glyph: .email, tint: .teal)
+                            TileLabel(String(localized: "Ton avis"), glyph: .email, tint: .teal)
                             Spacer()
                             Image(systemName: "chevron.right")
                                 .font(.footnote.weight(.semibold))
@@ -93,18 +93,18 @@ struct SettingsView: View {
                     Button {
                         replay = true
                     } label: {
-                        TileLabel("Revoir l'accueil", glyph: .replay, tint: .blue)
+                        TileLabel(String(localized: "Revoir l'accueil"), glyph: .replay, tint: .blue)
                     }
                     ShareLink(item: RulesExport(model.draft), preview: SharePreview("Time Keeper")) {
-                        TileLabel("Exporter", glyph: .export, tint: .gray)
+                        TileLabel(String(localized: "Exporter"), glyph: .export, tint: .gray)
                     }
                     Button {
                         importing = true
                     } label: {
-                        TileLabel("Importer", glyph: .importing, tint: .gray)
+                        TileLabel(String(localized: "Importer"), glyph: .importing, tint: .gray)
                     }
                     ShareLink(item: AppLinks.store) {
-                        TileLabel("Inviter un proche", glyph: .invite, tint: .pink)
+                        TileLabel(String(localized: "Inviter un proche"), glyph: .invite, tint: .pink)
                     }
                 }
             }

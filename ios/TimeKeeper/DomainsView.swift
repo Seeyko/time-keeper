@@ -12,7 +12,7 @@ struct DomainsView: View {
         List {
             Group {
                 Section {
-                    HeaderCard(title: "Sites bloqués", detail: "Partout, tout le temps.") {
+                    HeaderCard(title: String(localized: "Sites bloqués"), detail: String(localized: "Partout, tout le temps.")) {
                         Tile(glyph: .globe, tint: .indigo, points: 60)
                     }
                 }

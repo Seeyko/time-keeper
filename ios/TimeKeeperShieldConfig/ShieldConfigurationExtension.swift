@@ -14,28 +14,36 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             icon: UIImage(named: "owl-cadenas"),
             title: ShieldConfiguration.Label(text: title, color: UIColor(red: 0.925, green: 0.898, blue: 0.831, alpha: 1)),
             subtitle: ShieldConfiguration.Label(
-                text: "À demain.",
+                text: String(localized: "À demain."),
                 color: UIColor(red: 0.557, green: 0.580, blue: 0.651, alpha: 1)
             ),
-            primaryButtonLabel: ShieldConfiguration.Label(text: "Fermer", color: night),
+            primaryButtonLabel: ShieldConfiguration.Label(text: String(localized: "Fermer"), color: night),
             primaryButtonBackgroundColor: lume,
             secondaryButtonLabel: nil
         )
     }
 
+    private func app(_ name: String?) -> ShieldConfiguration {
+        make(title: name.map { String(localized: "\($0) est bloquée") } ?? String(localized: "Cette app est bloquée"))
+    }
+
+    private func site(_ domain: String?) -> ShieldConfiguration {
+        make(title: domain.map { String(localized: "\($0) est bloqué") } ?? String(localized: "Ce site est bloqué"))
+    }
+
     override func configuration(shielding application: Application) -> ShieldConfiguration {
-        make(title: "\(application.localizedDisplayName ?? "Cette app") est bloquée")
+        app(application.localizedDisplayName)
     }
 
     override func configuration(shielding application: Application, in category: ActivityCategory) -> ShieldConfiguration {
-        make(title: "\(application.localizedDisplayName ?? "Cette app") est bloquée")
+        app(application.localizedDisplayName)
     }
 
     override func configuration(shielding webDomain: WebDomain) -> ShieldConfiguration {
-        make(title: "\(webDomain.domain ?? "Ce site") est bloqué")
+        site(webDomain.domain)
     }
 
     override func configuration(shielding webDomain: WebDomain, in category: ActivityCategory) -> ShieldConfiguration {
-        make(title: "\(webDomain.domain ?? "Ce site") est bloqué")
+        site(webDomain.domain)
     }
 }

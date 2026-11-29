@@ -135,3 +135,4 @@ Relus par deux relecteurs Fable (copy-cutter et story-reviewer, 2026-11-21). Les
 - « Remise à zéro à » pour le début de journée. « Verrouiller la suppression d'apps » pour le verrou.
 - « 2 apps · 1 site », jamais « éléments ».
 - Une erreur dit quoi faire : « Écris-le comme ça : youtube.com ».
+- L'app parle français et anglais (`ios/Shared/Localizable.xcstrings`, phrases Siri dans `AppShortcuts.xcstrings`). Le français est la source. En anglais : « Break » pour la parenthèse, « limit », « Reset at », le tutoiement devient un « you » direct, aussi court. Tout nouveau texte arrive avec sa traduction.

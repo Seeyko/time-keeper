@@ -43,9 +43,9 @@ struct MainView: View {
 
     private func passValue(_ verdict: PassAvailability) -> String {
         switch verdict {
-        case .open(let until): "Ouvert jusqu'à \(until.passTime)"
-        case .empty(let next): "Prochaine le \(next.passDay)"
-        default: "\(pass.stock) sur \(Policy.passMaxStock)"
+        case .open(let until): String(localized: "Ouvert jusqu'à \(until.passTime)")
+        case .empty(let next): String(localized: "Prochaine le \(next.passDay)")
+        default: String(localized: "\(pass.stock) sur \(Policy.passMaxStock)")
         }
     }
 
@@ -120,7 +120,7 @@ struct MainView: View {
                                 passSheet = true
                             } label: {
                                 HStack {
-                                    TileLabel("Parenthèse", glyph: .parenthesis, tint: isEmpty(verdict) ? .gray : .brown)
+                                    TileLabel(String(localized: "Parenthèse"), glyph: .parenthesis, tint: isEmpty(verdict) ? .gray : .brown)
                                     Spacer()
                                     Text(passValue(verdict))
                                         .monospacedDigit()
@@ -143,7 +143,7 @@ struct MainView: View {
                             LabeledContent {
                                 Text("\(model.draft.blockedDomains.count)")
                             } label: {
-                                TileLabel("Sites bloqués", glyph: .globe, tint: .indigo)
+                                TileLabel(String(localized: "Sites bloqués"), glyph: .globe, tint: .indigo)
                             }
                         }
                     }
@@ -152,7 +152,7 @@ struct MainView: View {
                         NavigationLink {
                             SettingsView()
                         } label: {
-                            TileLabel("Réglages", glyph: .gear, tint: .gray)
+                            TileLabel(String(localized: "Réglages"), glyph: .gear, tint: .gray)
                         }
                     }
                 }
@@ -216,7 +216,7 @@ private struct GroupRow: View {
 
     private var details: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(group.name.isEmpty ? "Sans nom" : group.name)
+            Text(group.name.isEmpty ? String(localized: "Sans nom") : group.name)
                 .foregroundStyle(Theme.ink)
             if let blockedUntil {
                 HStack(spacing: 4) {
@@ -245,9 +245,9 @@ private struct GroupRow: View {
 extension LimitGroup {
     var contentLabel: String {
         let parts = [
-            counted(selection.applicationTokens.count, "app", "apps"),
-            counted(selection.categoryTokens.count, "catégorie", "catégories"),
-            counted(selection.webDomainTokens.count, "site", "sites"),
+            counted(selection.applicationTokens.count, String(localized: "app"), String(localized: "apps")),
+            counted(selection.categoryTokens.count, String(localized: "catégorie"), String(localized: "catégories")),
+            counted(selection.webDomainTokens.count, String(localized: "site"), String(localized: "sites")),
         ].compactMap { $0 }
         return parts.joined(separator: " · ")
     }

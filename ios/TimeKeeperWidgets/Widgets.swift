@@ -104,7 +104,7 @@ struct BlockedView: View {
     var body: some View {
         switch family {
         case .accessoryInline:
-            Label(entry.blocked == 0 ? "Libre" : "\(entry.blocked) bloquée\(entry.blocked > 1 ? "s" : "")", systemImage: entry.blocked == 0 ? "lock.open" : "lock.fill")
+            Label(entry.blocked == 0 ? String(localized: "Libre") : String(localized: "\(entry.blocked) bloquée(s)"), systemImage: entry.blocked == 0 ? "lock.open" : "lock.fill")
         case .accessoryCircular:
             ZStack {
                 AccessoryWidgetBackground()
@@ -122,7 +122,7 @@ struct BlockedView: View {
                 Text("\(entry.blocked)")
                     .font(.system(size: 44, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white)
-                Text(entry.blocked > 1 ? "bloquées" : "bloquée")
+                Text(entry.blocked > 1 ? String(localized: "bloquées") : String(localized: "bloquée"))
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.6))
             }

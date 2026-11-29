@@ -20,10 +20,10 @@ struct PassToken: View {
 
     private var spoken: String {
         switch face {
-        case .rest: "\(stock) sur \(Policy.passMaxStock)"
-        case .airlock: "Ouverture en cours"
+        case .rest: String(localized: "\(stock) sur \(Policy.passMaxStock)")
+        case .airlock: String(localized: "Ouverture en cours")
         case .open(let left): PassToken.remaining(left)
-        case .spent: "Vide"
+        case .spent: String(localized: "Vide")
         }
     }
 
@@ -31,9 +31,9 @@ struct PassToken: View {
         let seconds = Int((left * Policy.passDuration).rounded())
         let minutes = seconds / 60
         let rest = seconds % 60
-        if minutes == 0 { return "reste \(rest) s" }
-        if rest == 0 { return "reste \(minutes) min" }
-        return "reste \(minutes) min \(rest) s"
+        if minutes == 0 { return String(localized: "reste \(rest) s") }
+        if rest == 0 { return String(localized: "reste \(minutes) min") }
+        return String(localized: "reste \(minutes) min \(rest) s")
     }
 
     var body: some View {

@@ -35,6 +35,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Time Keeper
+        CFBundleLocalizations: [fr, en]
         AppGroupID: $(APP_GROUP_ID)
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
@@ -96,7 +97,7 @@ targets:
   TimeKeeperShieldConfig:
     type: app-extension
     platform: iOS
-    sources: [TimeKeeperShieldConfig]
+    sources: [TimeKeeperShieldConfig, Shared/Localizable.xcstrings]
     info:
       path: TimeKeeperShieldConfig/Info.plist
       properties:

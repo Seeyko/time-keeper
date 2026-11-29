@@ -1,0 +1,46 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "Bloque un site avec ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block a site with ${applicationName}"
+          }
+        }
+      }
+    },
+    "Bloquer un site dans ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block a site in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Nouvelle limite dans ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New limit in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Ajoute une limite avec ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a limit with ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
