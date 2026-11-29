@@ -6,12 +6,12 @@ enum Theme {
 
     static var accent: Color { dynamic(light: 0x1F3A8A, dark: lumeHex) }
     static var onAccent: Color { dynamic(light: 0xFFFFFF, dark: 0x04140C) }
-    static var blocked: Color { dynamic(light: 0xB3261E, dark: 0xFF7B70) }
-    static var pending: Color { dynamic(light: 0x8A5300, dark: 0xF5B451) }
+    static var blocked: Color { dynamic(light: 0xB3261E, dark: 0xFF7B70, high: (0x8C1A14, 0xFF9A91)) }
+    static var pending: Color { dynamic(light: 0x8A5300, dark: 0xF5B451, high: (0x6A3F00, 0xFFC873)) }
     static var pendingGround: Color { dynamic(light: 0xFFF4DE, dark: 0x221808) }
     static var field: Color { dynamic(light: 0xF0F1F4, dark: 0x141A2A) }
     static var accentGround: Color { dynamic(light: 0xEEF2FC, dark: 0x0C2119) }
-    static var hairline: Color { dynamic(light: 0xE4E6EB, dark: 0x1E2436) }
+    static var hairline: Color { dynamic(light: 0xE4E6EB, dark: 0x1E2436, high: (0x8A8F99, 0x5A6380)) }
     static var ground: Color { dynamic(light: .systemGroupedBackground, dark: 0x05070D) }
     static var backdrop: Color { dynamic(light: .systemBackground, dark: 0x05070D) }
     static var surface: Color { dynamic(light: .secondarySystemGroupedBackground, dark: 0x0D1120) }
@@ -27,9 +27,11 @@ enum Theme {
     static var heading: Font { .system(.title, design: .serif, weight: .semibold) }
     static var value: Font { .system(.title2, design: .serif).monospacedDigit() }
 
-    private static func dynamic(light: UInt32, dark: UInt32) -> Color {
+    private static func dynamic(light: UInt32, dark: UInt32, high: (light: UInt32, dark: UInt32)? = nil) -> Color {
         Color(uiColor: UIColor { traits in
-            uiColor(traits.userInterfaceStyle == .dark ? dark : light)
+            let night = traits.userInterfaceStyle == .dark
+            if let high, traits.accessibilityContrast == .high { return uiColor(night ? high.dark : high.light) }
+            return uiColor(night ? dark : light)
         })
     }
 
@@ -142,7 +144,7 @@ struct PrimaryButtonStyle: ButtonStyle {
 }
 
 enum Glyph {
-    case clock, clockAlert, lock, plus, globe, gear, reset, bell, chart, email, parenthesis
+    case clock, clockAlert, lock, plus, globe, gear, reset, bell, chart, email, parenthesis, replay, export, importing, invite
 
     var central: String? {
         switch self {
@@ -156,7 +158,7 @@ enum Glyph {
         case .bell: "central-bell-filled"
         case .chart: "central-chart-1-filled"
         case .email: "central-email-1-filled"
-        case .parenthesis: nil
+        case .parenthesis, .replay, .export, .importing, .invite: nil
         }
     }
 
@@ -173,6 +175,10 @@ enum Glyph {
         case .chart: "chart.bar.fill"
         case .email: "envelope.fill"
         case .parenthesis: "parentheses"
+        case .replay: "play.fill"
+        case .export: "square.and.arrow.up"
+        case .importing: "square.and.arrow.down"
+        case .invite: "person.2.fill"
         }
     }
 }

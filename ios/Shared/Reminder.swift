@@ -45,7 +45,7 @@ enum Reminder: String, CaseIterable {
     }
 
     static func requestPermission(then done: @escaping @MainActor @Sendable () -> Void = {}) {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .providesAppNotificationSettings]) { _, _ in
             Task { @MainActor in done() }
         }
     }

@@ -5,6 +5,9 @@ struct SettingsView: View {
     @State private var delayedUntil: Date?
     @State private var feedback = false
     @State private var analytics = Analytics.enabled
+    @State private var replay = false
+    @State private var importing = false
+    @State private var importFailed = false
     @Environment(\.openURL) private var openURL
 
     private var version: String {
@@ -80,9 +83,29 @@ struct SettingsView: View {
                             Image(systemName: "chevron.right")
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(.tertiary)
+                                .accessibilityHidden(true)
                         }
                     }
                     .foregroundStyle(.primary)
+                }
+
+                Section {
+                    Button {
+                        replay = true
+                    } label: {
+                        TileLabel("Revoir l'accueil", glyph: .replay, tint: .blue)
+                    }
+                    ShareLink(item: RulesExport(model.draft), preview: SharePreview("Time Keeper")) {
+                        TileLabel("Exporter", glyph: .export, tint: .gray)
+                    }
+                    Button {
+                        importing = true
+                    } label: {
+                        TileLabel("Importer", glyph: .importing, tint: .gray)
+                    }
+                    ShareLink(item: AppLinks.store) {
+                        TileLabel("Inviter un proche", glyph: .invite, tint: .pink)
+                    }
                 }
             }
             .listRowBackground(Theme.surface)
@@ -92,6 +115,22 @@ struct SettingsView: View {
         .sensoryFeedback(.selection, trigger: model.reminders)
         .sensoryFeedback(.selection, trigger: analytics)
         .sensoryFeedback(.selection, trigger: feedback)
+        .sensoryFeedback(.selection, trigger: replay)
+        .sensoryFeedback(.error, trigger: importFailed) { _, now in now }
+        .fullScreenCover(isPresented: $replay) {
+            OnboardingFlow(replay: true)
+        }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+            guard case .success(let url) = result, let export = RulesExport.read(url) else {
+                importFailed = true
+                return
+            }
+            importFailed = false
+            handle(model.save(export.merged(into: model.draft)))
+        }
+        .alert("Fichier illisible", isPresented: $importFailed) {
+            Button("OK", role: .cancel) {}
+        }
         .sheet(isPresented: $feedback) {
             NavigationStack { FeedbackView() }
                 .tint(Theme.link)
