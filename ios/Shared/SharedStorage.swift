@@ -28,12 +28,38 @@ enum SharedStorage {
         load().active.dayStart.dayKey(for: date)
     }
 
-    static func markShieldedToday(_ id: UUID) {
-        defaults.set(todayKey(), forKey: "shieldDay." + id.uuidString)
+    static func markShieldedToday(_ id: UUID, now: Date = Date()) {
+        let dayStart = load().active.dayStart
+        defaults.set(dayStart.dayKey(for: now), forKey: "shieldDay." + id.uuidString)
+        if let boot = DeviceClock.bootSession {
+            let hold = ShieldHold.make(now: now, dayStart: dayStart, boot: boot, uptime: DeviceClock.uptime)
+            defaults.set(try? JSONEncoder().encode(hold), forKey: "shieldHold." + id.uuidString)
+        }
     }
 
     static func isShieldedToday(_ id: UUID) -> Bool {
-        defaults.string(forKey: "shieldDay." + id.uuidString) == todayKey()
+        if defaults.string(forKey: "shieldDay." + id.uuidString) == todayKey() { return true }
+        guard let hold = defaults.data(forKey: "shieldHold." + id.uuidString).flatMap({ try? JSONDecoder().decode(ShieldHold.self, from: $0) }) else { return false }
+        return hold.holds(boot: DeviceClock.bootSession, uptime: DeviceClock.uptime)
+    }
+
+    static func recordUsage(_ minutes: Int, for id: UUID, day: String) {
+        guard minutes > usage(for: id, day: day) else { return }
+        defaults.set("\(day)|\(minutes)", forKey: "usage." + id.uuidString)
+    }
+
+    static func usage(for id: UUID, day: String) -> Int {
+        let parts = (defaults.string(forKey: "usage." + id.uuidString) ?? "").split(separator: "|")
+        guard parts.count == 2, parts[0] == day, let minutes = Int(parts[1]) else { return 0 }
+        return minutes
+    }
+
+    static func night(_ id: UUID) -> NightRecord? {
+        defaults.data(forKey: "night." + id.uuidString).flatMap { try? JSONDecoder().decode(NightRecord.self, from: $0) }
+    }
+
+    static func setNight(_ record: NightRecord?, for id: UUID) {
+        defaults.set(record.flatMap { try? JSONEncoder().encode($0) }, forKey: "night." + id.uuidString)
     }
 
     static var reminderSettings: ReminderSettings {
@@ -79,6 +105,9 @@ enum SharedStorage {
 
     static func forget(_ id: UUID) {
         defaults.removeObject(forKey: "shieldDay." + id.uuidString)
+        defaults.removeObject(forKey: "shieldHold." + id.uuidString)
+        defaults.removeObject(forKey: "usage." + id.uuidString)
+        defaults.removeObject(forKey: "night." + id.uuidString)
         defaults.removeObject(forKey: "fingerprint." + id.uuidString)
         for reminder in Reminder.allCases.map(\.rawValue) {
             defaults.removeObject(forKey: "reminder.\(reminder).\(id.uuidString)")

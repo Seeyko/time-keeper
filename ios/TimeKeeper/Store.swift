@@ -37,6 +37,14 @@ enum Plan: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
+enum AccessDecision {
+    static func decide(entitled: Bool, previouslyGranted: Bool, sandbox: Bool, lapsed: Bool) -> Store.Access {
+        if entitled { return .granted }
+        if previouslyGranted && (sandbox || !lapsed) { return .granted }
+        return .none
+    }
+}
+
 extension Product.PurchaseResult {
     var outcome: String {
         switch self {
@@ -104,14 +112,36 @@ final class Store: ObservableObject {
         if let subscription = products[.yearly]?.subscription {
             trialEligible = await subscription.isEligibleForIntroOffer
         }
-        var granted = false
+        var entitled = false
         for await result in Transaction.currentEntitlements {
             if case .verified(let transaction) = result, Plan(rawValue: transaction.productID) != nil, transaction.revocationDate == nil {
-                granted = true
+                entitled = true
             }
         }
-        if demo && !granted { return }
-        setAccess(granted ? .granted : .none)
+        if demo {
+            if entitled { setAccess(.granted) }
+            return
+        }
+        let previouslyGranted = UserDefaults.standard.bool(forKey: Store.grantedKey)
+        let sandbox = previouslyGranted && !entitled ? await Store.isSandbox() : false
+        let lapsed = previouslyGranted && !entitled && !sandbox ? await Store.hasLapsed() : false
+        setAccess(AccessDecision.decide(entitled: entitled, previouslyGranted: previouslyGranted, sandbox: sandbox, lapsed: lapsed))
+    }
+
+    private static func isSandbox() async -> Bool {
+        guard case .verified(let app)? = try? await AppTransaction.shared else { return false }
+        return app.environment == .sandbox || app.environment == .xcode
+    }
+
+    private static func hasLapsed(now: Date = Date()) async -> Bool {
+        var found = false
+        for plan in Plan.allCases {
+            guard case .verified(let transaction)? = await Transaction.latest(for: plan.rawValue) else { continue }
+            found = true
+            let expired = transaction.expirationDate.map { $0 <= now } ?? false
+            if transaction.revocationDate == nil && !expired { return false }
+        }
+        return found
     }
 
     func purchase(_ plan: Plan) async {

@@ -143,7 +143,11 @@ final class RulesTests: XCTestCase {
 
     func testDayStartInterval() {
         XCTAssertEqual(DayStart().intervalEnd, DateComponents(hour: 23, minute: 59, second: 59))
-        XCTAssertEqual(DayStart(hour: 4, minute: 30).intervalEnd, DateComponents(hour: 4, minute: 29, second: 59))
+        XCTAssertEqual(DayStart(hour: 4, minute: 30).intervalEnd, DateComponents(hour: 23, minute: 59, second: 59))
+        XCTAssertFalse(DayStart().spansMidnight)
+        XCTAssertTrue(DayStart(hour: 4, minute: 0).spansMidnight)
+        XCTAssertEqual(DayStart(hour: 23, minute: 59).clamped, Policy.latestDayStart)
+        XCTAssertEqual(DayStart(hour: 4, minute: 0).clamped, DayStart(hour: 4, minute: 0))
     }
 
     func testDayKeyFollowsDayStart() {
@@ -172,7 +176,8 @@ final class RulesTests: XCTestCase {
         XCTAssertNil(Reminder.before.minutesUsed(of: 5, settings: standard))
         XCTAssertEqual(Reminder.before.minutesUsed(of: 60, settings: ReminderSettings(atHalf: false, minutesBefore: 15)), 45)
         XCTAssertNil(Reminder.before.minutesUsed(of: 60, settings: ReminderSettings(atHalf: true, minutesBefore: 30)))
-        XCTAssertEqual(Reminder.events(for: LimitGroup(name: "Vidéo", minutes: 60), settings: standard).count, 2)
-        XCTAssertEqual(Reminder.events(for: LimitGroup(name: "Vidéo", minutes: 60), settings: ReminderSettings(atHalf: false, minutesBefore: 0)).count, 0)
+        XCTAssertEqual(Reminder.plan(limit: 60, settings: standard), ["half": 30, "before": 55])
+        XCTAssertEqual(Reminder.plan(limit: 60, settings: ReminderSettings(atHalf: false, minutesBefore: 0)), [:])
+        XCTAssertEqual(Reminder.plan(limit: 60, settings: standard, alreadyUsed: 40), ["before": 15])
     }
 }
