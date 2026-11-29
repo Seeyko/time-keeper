@@ -1,6 +1,6 @@
 import Foundation
 
-struct RulesExport: Codable, Equatable {
+struct RulesExport: Codable, Equatable, Sendable {
     var version = 1
     var sites: [String]
     var dayStart: DayStart
