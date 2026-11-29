@@ -20,6 +20,8 @@
 		<string>Time Keeper ShieldConfig App Store</string>
 		<key>com.seeyko.timekeeper.shieldaction</key>
 		<string>Time Keeper ShieldAction App Store</string>
+		<key>com.seeyko.timekeeper.widgets</key>
+		<string>Time Keeper Widgets App Store</string>
 	</dict>
 	<key>teamID</key>
 	<string>8564ATFAJQ</string>

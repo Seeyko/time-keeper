@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 import FamilyControls
 import UserNotifications
 import StoreKit
@@ -69,6 +70,8 @@ struct RootView: View {
                 pass.refresh()
                 Task { await store.refresh() }
                 askForReview()
+            } else if phase == .background {
+                WidgetCenter.shared.reloadAllTimelines()
             }
         }
     }
