@@ -22,6 +22,7 @@ enum Policy {
     static let checkpointCount = 20
     static let clockTolerance: TimeInterval = 5 * 60
     static let rearmMargin: TimeInterval = 5 * 60
+    static let sessionBreak: TimeInterval = 1.5
     static let latestDayStart = DayStart(hour: 23, minute: 30)
 }
 

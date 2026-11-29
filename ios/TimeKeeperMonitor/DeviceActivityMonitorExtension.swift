@@ -7,15 +7,23 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     override func intervalDidStart(for activity: DeviceActivityName) {
         super.intervalDidStart(for: activity)
         Engine.closePassIfDue()
+        if let id = Night.groupID(from: activity) {
+            if !SharedStorage.isShieldedToday(id) {
+                breakSession(id)
+                Shield.clear(id)
+            }
+            return
+        }
         guard let id = LimitGroup.id(from: activity) else { return }
         if SharedStorage.isShieldedToday(id) {
             reapply(id)
         } else {
-            Shield.clear(id)
             if SharedStorage.activePass?.groupID == id {
                 PassReminder.cancel()
                 Engine.closePass(of: id)
             }
+            breakSession(id)
+            Shield.clear(id)
         }
         armNight(id)
     }
@@ -64,6 +72,13 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         guard !SharedStorage.suspended, SharedStorage.activePass?.groupID != id,
               let group = SharedStorage.load().active.groups.first(where: { $0.id == id }) else { return }
         Shield.apply(group)
+    }
+
+    private func breakSession(_ id: UUID) {
+        guard !SharedStorage.suspended, SharedStorage.activePass?.groupID != id,
+              let group = SharedStorage.load().active.groups.first(where: { $0.id == id }) else { return }
+        Shield.apply(group)
+        Thread.sleep(forTimeInterval: Policy.sessionBreak)
     }
 
     private func armNight(_ id: UUID) {
