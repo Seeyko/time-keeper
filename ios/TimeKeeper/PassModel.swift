@@ -48,6 +48,7 @@ final class PassModel: ObservableObject {
         if let stored = PassStore.load(now: now) {
             let current = Pass.refreshed(stored, now: now, timeZone: .current)
             if current != stored { PassStore.save(current) }
+            if current.stock > stored.stock { Analytics.capture("pass_earned", ["stock": current.stock], person: ["parentheses_stock": current.stock]) }
             ledger = current
         }
         watch()
@@ -68,6 +69,7 @@ final class PassModel: ObservableObject {
             let pass = try Engine.openPass(for: group, now: now)
             refresh(now: now)
             reminder.schedule(for: group, until: pass.until, now: now)
+            track(group, now: now)
             return pass
         }
         let verdict = availability(blocked: blocked, dayStart: dayStart, now: now)
@@ -87,6 +89,16 @@ final class PassModel: ObservableObject {
         guard let active, !active.isOver(at: now),
               let group = SharedStorage.load().active.groups.first(where: { $0.id == active.groupID }) else { return }
         value.schedule(for: group, until: active.until)
+    }
+
+    private func track(_ group: LimitGroup, now: Date) {
+        let rules = SharedStorage.load().active
+        let tally = Daily.note(group, rules: rules, now: now) { $0.passes += 1 }.after
+        var props = RulesStats.describe(group)
+        props["stock_after"] = ledger.stock
+        props["hour"] = Calendar.current.component(.hour, from: now)
+        props["used_minutes_min"] = tally.used
+        Analytics.capture("pass_opened", props, person: ["parentheses_stock": ledger.stock])
     }
 
     private func evaluate(blocked: Bool, dayStart: DayStart, now: Date) -> PassAvailability {

@@ -187,6 +187,8 @@ extension MainView {
         switch router.destination {
         case .sites: sites = true
         case .settings: settings = true
+        case .newLimit:
+            if max(model.active.groups.count, model.draft.groups.count) < Policy.maxGroups { newGroup = LimitGroup(name: "") }
         case nil: return
         }
         router.destination = nil

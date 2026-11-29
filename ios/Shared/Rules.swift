@@ -18,7 +18,8 @@ enum Policy {
     static let passZoneQuarantine: TimeInterval = 24 * 60 * 60
     static let passMonitorWindow: TimeInterval = 15 * 60
     static let minimumInterval: TimeInterval = 15 * 60
-    static let thresholdBackups = [1, 3, 10]
+    static let thresholdBackups = [1, 3, 10, 60]
+    static let overrunAlert = 10
     static let checkpointCount = 8
     static let maxActivities = 20
     static let maxGroups = 9
@@ -84,6 +85,12 @@ struct LimitGroup: Codable, Identifiable {
         var plan = [eventName.rawValue: remaining]
         for extra in Policy.thresholdBackups { plan["\(limitPrefix).\(extra)"] = remaining + extra }
         return plan
+    }
+
+    static func limitExtra(_ name: DeviceActivityEvent.Name) -> Int {
+        let raw = name.rawValue
+        guard raw.hasPrefix(limitPrefix + ".") else { return 0 }
+        return Int(raw.dropFirst(limitPrefix.count + 1)) ?? 0
     }
 
     static func checkpointPlan(minutes: Int) -> [String: Int] {
