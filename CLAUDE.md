@@ -10,7 +10,7 @@ App iOS open source (MIT) qui bloque des apps après un temps d'écran quotidien
 | `ios/Shared` | règles, moteur et stockage App Group, partagés par l'app et l'extension Monitor |
 | `ios/TimeKeeperMonitor` | extension DeviceActivityMonitor : bloque au seuil, débloque au début de la journée |
 | `ios/TimeKeeperShieldConfig`, `ios/TimeKeeperShieldAction` | l'écran de blocage, un seul bouton « Fermer » |
-| `site/` | le site (FR + EN, Smart App Banner), publié sur GitHub Pages par `.github/workflows/site.yml` à chaque fusion qui le touche |
+| `site/` | le site (FR + EN, Smart App Banner), servi par nginx (`site/Dockerfile`) sur le VPS de Tom avec Dokploy, redéployé à chaque fusion sur `main` |
 | `DESIGN.md` | le système de design |
 
 ## La règle produit
