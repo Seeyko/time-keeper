@@ -120,6 +120,12 @@ final class TokenRig {
         key.light?.intensity = dark ? 700 : 1500
         key.light?.color = dark ? UIColor(red: 0.78, green: 0.86, blue: 1, alpha: 1) : UIColor.white
         filet?.geometry?.materials.forEach { $0.emission.contents = dark ? TokenModel.lume : UIColor.black }
+        hand.enumerateHierarchy { node, _ in
+            node.geometry?.materials.forEach {
+                $0.emission.contents = dark ? TokenModel.lume : UIColor.black
+                $0.emission.intensity = dark ? 0.55 : 0
+            }
+        }
         refreshJewels()
     }
 

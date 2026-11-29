@@ -262,9 +262,9 @@ final class AppModel: ObservableObject {
     private static var demoState: TimeKeeperState {
         var rules = Rules()
         rules.groups = [
-            LimitGroup(name: "Réseaux sociaux", minutes: 30),
-            LimitGroup(name: "Vidéo", minutes: 45),
-            LimitGroup(name: "Jeux", minutes: 20),
+            LimitGroup(name: String(localized: "Réseaux sociaux"), minutes: 30),
+            LimitGroup(name: String(localized: "Vidéo"), minutes: 45),
+            LimitGroup(name: String(localized: "Jeux"), minutes: 20),
         ]
         rules.blockedDomains = ["youtube.com", "instagram.com", "tiktok.com"]
         rules.denyAppRemoval = true

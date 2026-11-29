@@ -353,7 +353,7 @@ struct OnboardingFlow: View {
         var rows: [SummaryRow] = []
         if goal != .site { rows.append(SummaryRow(label: limitName, value: formatMinutes(minutes))) }
         if goal == .site, let domain = Rules.normalizeDomain(site) { rows.append(SummaryRow(label: domain, value: String(localized: "Bloqué"))) }
-        rows.append(SummaryRow(label: String(localized: "Remise à zéro"), value: dayStart.label))
+        rows.append(SummaryRow(label: String(localized: "Remise à zéro"), value: dayStart.shown))
         if lock { rows.append(SummaryRow(label: String(localized: "Suppression d'apps"), value: String(localized: "Verrouillée"))) }
         return rows
     }
