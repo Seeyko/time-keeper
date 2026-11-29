@@ -2,16 +2,25 @@ import SwiftUI
 import UIKit
 
 enum Theme {
-    static var accent: Color { dynamic(light: 0x1F3A8A, dark: 0x9DB7FF) }
-    static var onAccent: Color { dynamic(light: 0xFFFFFF, dark: 0x0B1530) }
-    static var blocked: Color { dynamic(light: 0xB3261E, dark: 0xFF8A80) }
-    static var pending: Color { dynamic(light: 0x8A5300, dark: 0xFFB84D) }
-    static var pendingGround: Color { dynamic(light: 0xFFF4DE, dark: 0x2A1F0A) }
-    static var field: Color { dynamic(light: 0xF0F1F4, dark: 0x1C1D22) }
-    static var accentGround: Color { dynamic(light: 0xEEF2FC, dark: 0x172447) }
-    static var hairline: Color { dynamic(light: 0xE4E6EB, dark: 0x2C2E35) }
-    static var paper: Color { dynamic(light: 0xF7EBDB, dark: 0xF7EBDB) }
-    static var night: Color { dynamic(light: 0x0B1530, dark: 0x0B1530) }
+    static let lumeHex: UInt32 = 0xA6F2C8
+
+    static var accent: Color { dynamic(light: 0x1F3A8A, dark: lumeHex) }
+    static var onAccent: Color { dynamic(light: 0xFFFFFF, dark: 0x04140C) }
+    static var blocked: Color { dynamic(light: 0xB3261E, dark: 0xFF7B70) }
+    static var pending: Color { dynamic(light: 0x8A5300, dark: 0xF5B451) }
+    static var pendingGround: Color { dynamic(light: 0xFFF4DE, dark: 0x221808) }
+    static var field: Color { dynamic(light: 0xF0F1F4, dark: 0x141A2A) }
+    static var accentGround: Color { dynamic(light: 0xEEF2FC, dark: 0x0C2119) }
+    static var hairline: Color { dynamic(light: 0xE4E6EB, dark: 0x1E2436) }
+    static var ground: Color { dynamic(light: .systemGroupedBackground, dark: 0x05070D) }
+    static var backdrop: Color { dynamic(light: .systemBackground, dark: 0x05070D) }
+    static var surface: Color { dynamic(light: .secondarySystemGroupedBackground, dark: 0x0D1120) }
+    static var raised: Color { dynamic(light: .tertiarySystemFill, dark: 0x161C2E) }
+    static var ink: Color { dynamic(light: .label, dark: 0xECE5D4) }
+    static var link: Color { dynamic(light: .systemBlue, dark: lumeHex) }
+    static var on: Color { dynamic(light: .systemGreen, dark: lumeHex) }
+    static var paper: Color { dynamic(light: 0xF7EBDB, dark: 0x161C2E) }
+    static var night: Color { dynamic(light: 0x05070D, dark: 0x05070D) }
     static var nightSecondary: Color { dynamic(light: 0xC4CBDA, dark: 0xC4CBDA) }
 
     static var title: Font { .system(.largeTitle, design: .serif, weight: .semibold) }
@@ -20,14 +29,86 @@ enum Theme {
 
     private static func dynamic(light: UInt32, dark: UInt32) -> Color {
         Color(uiColor: UIColor { traits in
-            let hex = traits.userInterfaceStyle == .dark ? dark : light
-            return UIColor(
-                red: CGFloat((hex >> 16) & 0xFF) / 255,
-                green: CGFloat((hex >> 8) & 0xFF) / 255,
-                blue: CGFloat(hex & 0xFF) / 255,
-                alpha: 1
-            )
+            uiColor(traits.userInterfaceStyle == .dark ? dark : light)
         })
+    }
+
+    private static func dynamic(light: UIColor, dark: UInt32) -> Color {
+        Color(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark ? uiColor(dark) : light.resolvedColor(with: traits)
+        })
+    }
+
+    static func uiColor(_ hex: UInt32) -> UIColor {
+        UIColor(
+            red: CGFloat((hex >> 16) & 0xFF) / 255,
+            green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255,
+            alpha: 1
+        )
+    }
+}
+
+extension View {
+    func nightList() -> some View {
+        listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(Theme.ground)
+    }
+
+    func lumeGlow(_ radius: CGFloat = 10) -> some View {
+        modifier(LumeGlow(radius: radius))
+    }
+
+    @ViewBuilder
+    func primaryButton() -> some View {
+        if #available(iOS 26, *) {
+            buttonStyle(.glassProminent)
+                .controlSize(.large)
+                .tint(Theme.accent)
+                .foregroundStyle(Theme.onAccent)
+                .font(.headline)
+        } else {
+            buttonStyle(PrimaryButtonStyle())
+        }
+    }
+}
+
+private struct LumeGlow: ViewModifier {
+    let radius: CGFloat
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        content.shadow(color: scheme == .dark ? Theme.accent.opacity(0.55) : .clear, radius: radius)
+    }
+}
+
+struct NightSky: View {
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        ZStack {
+            Theme.backdrop
+            if scheme == .dark {
+                LinearGradient(colors: [Color(uiColor: Theme.uiColor(0x0B1224)), .clear], startPoint: .top, endPoint: .center)
+                Canvas { context, size in
+                    var seed: UInt64 = 0x5EED
+                    func next() -> Double {
+                        seed = seed &* 6364136223846793005 &+ 1442695040888963407
+                        return Double(seed >> 33) / Double(1 << 31)
+                    }
+                    for _ in 0..<70 {
+                        let x = next() * size.width
+                        let y = next() * size.height * 0.6
+                        let r = 0.5 + next() * 1.1
+                        let alpha = 0.12 + next() * 0.4 * (1 - y / size.height)
+                        context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: r, height: r)), with: .color(Color(uiColor: Theme.uiColor(0xECE5D4)).opacity(alpha)))
+                    }
+                }
+            }
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
     }
 }
 
@@ -101,6 +182,7 @@ struct Tile: View {
     let tint: Color
     var points: CGFloat = 30
     @ScaledMetric(relativeTo: .body) private var scale = 1
+    @Environment(\.colorScheme) private var scheme
 
     private var size: CGFloat { points * scale }
 
@@ -117,9 +199,16 @@ struct Tile: View {
                     .font(.system(size: size * 0.55, weight: .semibold))
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(scheme == .dark ? tint : .white)
         .frame(width: size, height: size)
-        .background(tint.gradient, in: RoundedRectangle(cornerRadius: size * 0.25, style: .continuous))
+        .background {
+            let shape = RoundedRectangle(cornerRadius: size * 0.25, style: .continuous)
+            if scheme == .dark {
+                shape.fill(Theme.raised).overlay(shape.strokeBorder(tint.opacity(0.35), lineWidth: 1))
+            } else {
+                shape.fill(tint.gradient)
+            }
+        }
         .accessibilityHidden(true)
     }
 }
@@ -137,7 +226,7 @@ struct TileLabel: View {
 
     var body: some View {
         Label {
-            Text(title)
+            Text(title).foregroundStyle(Theme.ink)
         } icon: {
             Tile(glyph: glyph, tint: tint)
         }
@@ -154,6 +243,7 @@ struct HeaderCard<Icon: View>: View {
             icon
             Text(title)
                 .font(.largeTitle.weight(.bold))
+                .foregroundStyle(Theme.ink)
             Text(detail)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

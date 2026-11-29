@@ -3,6 +3,16 @@
     {
       "filename" : "owl-cadenas.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "owl-cadenas-nuit.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

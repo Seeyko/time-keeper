@@ -3,6 +3,16 @@
     {
       "filename" : "owl-patient.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "owl-patient-nuit.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

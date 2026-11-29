@@ -46,9 +46,11 @@ struct PaywallView: View {
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, 24)
+                .foregroundStyle(Theme.ink)
             }
             footer
         }
+        .background(NightSky())
         .animation(motion, value: store.trialEligible)
         .sensoryFeedback(.impact(weight: .light), trigger: plan)
         .sensoryFeedback(.impact(weight: .medium), trigger: taps)
@@ -79,7 +81,7 @@ struct PaywallView: View {
                 }
                 .frame(maxWidth: .infinity)
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .primaryButton()
             .disabled(store.products[plan] == nil || store.purchasing != nil)
             Text(store.price(plan).map { plan.terms(price: $0, trial: trial) } ?? " ")
                 .font(.footnote)
@@ -106,9 +108,9 @@ struct PaywallView: View {
 
 private struct TrialTimeline: View {
     private let steps = [
-        ("Aujourd'hui", "Tout est ouvert"),
-        ("Jour \(Plan.trialReminderDay)", "Je te rappelle la fin de l'essai"),
-        ("Jour \(Plan.trialDays)", "Premier paiement, sauf si tu annules"),
+        ("Aujourd'hui", "Gratuit"),
+        ("Jour \(Plan.trialReminderDay)", "Rappel"),
+        ("Jour \(Plan.trialDays)", "Premier paiement"),
     ]
 
     var body: some View {

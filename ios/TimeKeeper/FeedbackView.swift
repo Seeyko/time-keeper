@@ -24,29 +24,33 @@ struct FeedbackView: View {
 
     var body: some View {
         Form {
-            Section {
-                Picker("C'est à propos de…", selection: $topic) {
-                    ForEach(Topic.allCases) { Text($0.rawValue).tag($0) }
+            Group {
+                Section {
+                    Picker("C'est à propos de…", selection: $topic) {
+                        ForEach(Topic.allCases) { Text($0.rawValue).tag($0) }
+                    }
+                    .sensoryFeedback(.selection, trigger: topic)
                 }
-                .sensoryFeedback(.selection, trigger: topic)
-            }
-            Section {
-                TextField("Ton message", text: $message, axis: .vertical)
-                    .lineLimit(5...12)
-            }
-            Section {
-                TextField("Ton e-mail, pour te répondre", text: $email)
-                    .keyboardType(.emailAddress)
-                    .textContentType(.emailAddress)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-            } footer: {
-                if failed {
-                    Text("Pas envoyé. Réessaie dans un moment.")
-                        .foregroundStyle(Theme.blocked)
+                Section {
+                    TextField("Ton message", text: $message, axis: .vertical)
+                        .lineLimit(5...12)
+                }
+                Section {
+                    TextField("E-mail (facultatif)", text: $email)
+                        .keyboardType(.emailAddress)
+                        .textContentType(.emailAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                } footer: {
+                    if failed {
+                        Text("Pas envoyé. Réessaie.")
+                            .foregroundStyle(Theme.blocked)
+                    }
                 }
             }
+            .listRowBackground(Theme.surface)
         }
+        .nightList()
         .navigationTitle("Ton avis")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

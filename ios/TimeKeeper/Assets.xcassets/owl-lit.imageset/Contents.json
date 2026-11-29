@@ -3,6 +3,16 @@
     {
       "filename" : "owl-lit.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "owl-lit-nuit.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

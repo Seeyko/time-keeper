@@ -56,115 +56,116 @@ struct MainView: View {
         let verdict = passVerdict
         NavigationStack {
             List {
-                if let date = model.state.pendingEffective, model.state.pending != nil {
-                    Section {
-                        Group {
-                            if typeSize.isAccessibilitySize {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                Group {
+                    if let date = model.state.pendingEffective, model.state.pending != nil {
+                        Section {
+                            Group {
+                                if typeSize.isAccessibilitySize {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                            pendingIcon
+                                            pendingText(date)
+                                        }
+                                        cancelPendingButton
+                                    }
+                                } else {
+                                    HStack(spacing: 12) {
                                         pendingIcon
                                         pendingText(date)
+                                        Spacer(minLength: 8)
+                                        cancelPendingButton
                                     }
-                                    cancelPendingButton
-                                }
-                            } else {
-                                HStack(spacing: 12) {
-                                    pendingIcon
-                                    pendingText(date)
-                                    Spacer(minLength: 8)
-                                    cancelPendingButton
                                 }
                             }
+                            .padding(.vertical, 6)
+                            .listRowBackground(Theme.pendingGround)
                         }
-                        .padding(.vertical, 6)
-                        .listRowBackground(Theme.pendingGround)
                     }
-                }
 
-                Section {
-                    ForEach(model.draft.groups) { group in
-                        NavigationLink {
-                            GroupEditorView(group: group, isNew: false)
-                        } label: {
-                            GroupRow(group: group,
-                                     blockedUntil: model.isBlockedToday(group.id) && !pass.isOpen(group.id) ? model.active.dayStart.label : nil,
-                                     openUntil: pass.isOpen(group.id) ? pass.active?.until : nil,
-                                     pending: model.hasPendingChange(group.id))
-                        }
-                    }
-                    Button {
-                        newGroup = LimitGroup(name: "")
-                    } label: {
-                        Label {
-                            Text("Ajouter une limite")
-                        } icon: {
-                            Tile(glyph: .plus, tint: .blue)
-                        }
-                    }
-                    .sensoryFeedback(.selection, trigger: newGroup?.id)
-                } header: {
-                    Text("Limites par jour")
-                }
-
-                if verdict != .suspended {
                     Section {
-                        Button {
-                            passSheet = true
-                        } label: {
-                            HStack {
-                                TileLabel("Parenthèse", glyph: .parenthesis, tint: isEmpty(verdict) ? .gray : .brown)
-                                Spacer()
-                                Text(passValue(verdict))
-                                    .monospacedDigit()
-                                    .foregroundStyle(.secondary)
-                                Image(systemName: "chevron.right")
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(.tertiary)
-                                    .accessibilityHidden(true)
+                        ForEach(model.draft.groups) { group in
+                            NavigationLink {
+                                GroupEditorView(group: group, isNew: false)
+                            } label: {
+                                GroupRow(group: group,
+                                         blockedUntil: model.isBlockedToday(group.id) && !pass.isOpen(group.id) ? model.active.dayStart.label : nil,
+                                         openUntil: pass.isOpen(group.id) ? pass.active?.until : nil,
+                                         pending: model.hasPendingChange(group.id))
                             }
                         }
-                        .foregroundStyle(.primary)
-                        .sensoryFeedback(.selection, trigger: passSheet) { _, shown in shown }
-                    }
-                }
-
-                Section {
-                    NavigationLink {
-                        DomainsView()
-                    } label: {
-                        LabeledContent {
-                            Text("\(model.draft.blockedDomains.count)")
+                        Button {
+                            newGroup = LimitGroup(name: "")
                         } label: {
-                            TileLabel("Sites bloqués", glyph: .globe, tint: .indigo)
+                            Label {
+                                Text("Ajouter une limite")
+                            } icon: {
+                                Tile(glyph: .plus, tint: .blue)
+                            }
+                        }
+                        .sensoryFeedback(.selection, trigger: newGroup?.id)
+                    } header: {
+                        Text("Limites")
+                    }
+
+                    if verdict != .suspended {
+                        Section {
+                            Button {
+                                passSheet = true
+                            } label: {
+                                HStack {
+                                    TileLabel("Parenthèse", glyph: .parenthesis, tint: isEmpty(verdict) ? .gray : .brown)
+                                    Spacer()
+                                    Text(passValue(verdict))
+                                        .monospacedDigit()
+                                        .foregroundStyle(.secondary)
+                                    Image(systemName: "chevron.right")
+                                        .font(.footnote.weight(.semibold))
+                                        .foregroundStyle(.tertiary)
+                                        .accessibilityHidden(true)
+                                }
+                            }
+                            .foregroundStyle(.primary)
+                            .sensoryFeedback(.selection, trigger: passSheet) { _, shown in shown }
                         }
                     }
-                } header: {
-                    Text("Sites")
-                }
 
-                Section {
-                    NavigationLink {
-                        SettingsView()
-                    } label: {
-                        TileLabel("Réglages", glyph: .gear, tint: .gray)
+                    Section {
+                        NavigationLink {
+                            DomainsView()
+                        } label: {
+                            LabeledContent {
+                                Text("\(model.draft.blockedDomains.count)")
+                            } label: {
+                                TileLabel("Sites bloqués", glyph: .globe, tint: .indigo)
+                            }
+                        }
+                    }
+
+                    Section {
+                        NavigationLink {
+                            SettingsView()
+                        } label: {
+                            TileLabel("Réglages", glyph: .gear, tint: .gray)
+                        }
                     }
                 }
+                .listRowBackground(Theme.surface)
             }
-            .listStyle(.insetGrouped)
+            .nightList()
             .sheet(item: $newGroup) { group in
                 NavigationStack {
                     GroupEditorView(group: group, isNew: true)
                 }
-                .tint(.blue)
+                .tint(Theme.link)
             }
             .sheet(isPresented: $passSheet) {
                 NavigationStack { PassSheet() }
-                    .tint(.blue)
+                    .tint(Theme.link)
             }
             .navigationDestination(isPresented: $settings) { SettingsView() }
             .navigationDestination(isPresented: $sites) { DomainsView() }
         }
-        .tint(.blue)
+        .tint(Theme.link)
         .sensoryFeedback(.success, trigger: model.draft)
     }
 }
@@ -194,6 +195,7 @@ private struct GroupRow: View {
     private var details: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(group.name.isEmpty ? "Sans nom" : group.name)
+                .foregroundStyle(Theme.ink)
             if let blockedUntil {
                 HStack(spacing: 4) {
                     Image(systemName: "lock.fill").accessibilityHidden(true)
@@ -247,7 +249,7 @@ extension View {
         )) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Ce changement s'applique le \(date.wrappedValue?.formatted(date: .abbreviated, time: .shortened) ?? "").")
+            Text("Le \(date.wrappedValue?.formatted(date: .abbreviated, time: .shortened) ?? "").")
         }
     }
 }

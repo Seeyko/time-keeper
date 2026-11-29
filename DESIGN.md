@@ -14,25 +14,38 @@ typography:
 Ce fichier gagne sur tout skill de design. Une correction du propriétaire devient une règle ici, avec sa raison.
 
 ## Overview
-Un cadran de montre : classique, moderne, épuré. Des titres en serif posés sur un fond nu, des filets fins, une seule couleur d'accent. Un outil, pas un coach : jamais de culpabilisation, de jeu ou de récompense. La règle est posée, elle s'applique.
+Un cadran de montre : classique, moderne, épuré. Le jour, c'est le cadran en acier bleui. La nuit, c'est le même cadran dans le noir : seules les aiguilles brillent, comme une montre au lume. Des titres en serif posés sur un fond nu, des filets fins, une seule couleur d'accent. Un outil, pas un coach : jamais de culpabilisation, de jeu ou de récompense. La règle est posée, elle s'applique.
 
 ## Colors
 Tout est dans `ios/TimeKeeper/Theme.swift`. Une couleur porte un sens, jamais une décoration.
 
+### Le mode sombre : « la nuit au lume »
+Le sombre n'est pas le noir d'iOS : il assombrit vraiment l'écran, pour quelqu'un au lit à 23 h. Un fond presque noir teinté de bleu nuit, des cellules à peine plus claires, un texte crème plutôt que blanc, et une seule lumière : le vert pâle du lume (`#A6F2C8`), la peinture qui brille sur les aiguilles d'une montre. Il remplace le bleu partout : liens, interrupteurs, bouton plein, cadran, compteur. Le cadran, le grand chiffre de l'onboarding et les pierres du jeton portent un halo de lume ; rien d'autre ne brille.
+- Les pastilles deviennent creuses : fond `raised`, glyphe de leur couleur, filet de la même couleur à 35 %. Plus d'aplats vifs dans le noir.
+- L'onboarding, le paywall et l'écran d'accès ont un ciel : un dégradé nuit en haut et 70 étoiles fixes, très pâles. Jamais dans les listes.
+- Les hiboux ont leur version de nuit (`*-nuit.png`, `store/make/owl/nuit.py`) : même dessin, plumage nuit, ventre gris lune, liseré bleu clair du côté de la lune. L'écran de blocage prend toujours le hibou de nuit.
+- Le jeton : studio de nuit (`env-nuit.png`), lumière froide et plus basse, pierres-index et filet-jauge en lume.
+- Pourquoi : Tom veut un sombre « qui assombrit et vraiment original » (2026-11-29), et la niche se sert de l'app la nuit. Le lume reste dans le thème montre et ne fatigue pas les yeux.
+
 | Nom | Clair | Sombre | Rôle |
 |---|---|---|---|
-| fond | fond système | fond système | l'écran de l'onboarding et du paywall |
-| encre | `label` | `label` | le texte |
-| `Theme.accent` | `#1F3A8A` | `#9DB7FF` | l'action, le cadran (l'acier bleui des aiguilles), le plumage du hibou de l'icône |
-| `Theme.onAccent` | `#FFFFFF` | `#0B1530` | le texte posé sur l'accent |
-| `Theme.blocked` | `#B3261E` | `#FF8A80` | seulement « Bloqué » |
-| `Theme.pending` | `#8A5300` | `#FFB84D` | seulement un assouplissement en attente |
-| `Theme.pendingGround` | `#FFF4DE` | `#2A1F0A` | le fond de la bannière en attente |
-| `Theme.field` | `#F0F1F4` | `#1C1D22` | le fond d'un champ |
-| `Theme.accentGround` | `#EEF2FC` | `#172447` | le fond d'un choix sélectionné (onboarding) |
-| `Theme.hairline` | `#E4E6EB` | `#2C2E35` | les filets et contours de choix |
-| nuit | `#0B1530` | `#0B1530` | l'écran de blocage, toujours sombre |
-| `Theme.paper` | `#F7EBDB` | `#F7EBDB` | le crème de l'icône, derrière le hibou des Réglages |
+| `Theme.ground` | fond groupé système | `#05070D` | le fond des listes |
+| `Theme.backdrop` | fond système | `#05070D` | le fond de l'onboarding, du paywall, de l'accès |
+| `Theme.surface` | cellule système | `#0D1120` | les cellules |
+| `Theme.raised` | remplissage système | `#161C2E` | une pastille, un bouton secondaire |
+| `Theme.ink` | `label` | `#ECE5D4` | le texte, crème la nuit |
+| `Theme.link` | bleu système | `#A6F2C8` | les liens et boutons des listes |
+| `Theme.on` | vert système | `#A6F2C8` | les interrupteurs |
+| `Theme.accent` | `#1F3A8A` | `#A6F2C8` | l'action, le cadran, le bouton plein |
+| `Theme.onAccent` | `#FFFFFF` | `#04140C` | le texte posé sur l'accent |
+| `Theme.blocked` | `#B3261E` | `#FF7B70` | seulement « Bloqué » |
+| `Theme.pending` | `#8A5300` | `#F5B451` | seulement un changement en attente |
+| `Theme.pendingGround` | `#FFF4DE` | `#221808` | le fond de la bannière en attente |
+| `Theme.field` | `#F0F1F4` | `#141A2A` | le fond d'un champ |
+| `Theme.accentGround` | `#EEF2FC` | `#0C2119` | le fond d'un choix sélectionné (onboarding) |
+| `Theme.hairline` | `#E4E6EB` | `#1E2436` | les filets et contours de choix |
+| nuit | `#05070D` | `#05070D` | l'écran de blocage, toujours sombre, bouton lume |
+| `Theme.paper` | `#F7EBDB` | `#161C2E` | derrière le hibou des Réglages |
 
 - Pourquoi le bleu et plus l'orange : l'orange sur blanc ne passe pas le contraste (4,5:1) et se lisait comme une alerte. L'ambre reste, mais seulement pour « en attente ».
 - Un état ne tient jamais à la couleur seule : « Bloqué » a un cadenas et son texte.
@@ -60,7 +73,7 @@ Rayon 14 pt, continu, pour le bouton plein, le champ et la bannière. Le cadran 
 
 ## Components
 - `Dial` (`Theme.swift`) : la marque dans l'app. Elle sert à l'accueil. L'icône la reprend sur la montre du hibou.
-- `PrimaryButtonStyle` (`Theme.swift`) : le bouton plein.
+- `primaryButton()` (`Theme.swift`) : le bouton plein, en verre Liquid Glass teinté de l'accent sur iOS 26 (`.glassProminent`), `PrimaryButtonStyle` avant.
 - `GroupRow` (`MainView.swift`) : le nom, une ligne d'état (« Bloqué jusqu'à 04:00 », « Ouvert jusqu'à 12:47 » en gris pendant une parenthèse, « Modification dans 24 h » ou le nombre d'éléments), la durée à droite.
 - La parenthèse (`PassToken.swift`, `PassSheet.swift`) : 5 min sur une limite bloquée, puis elle se referme seule. Pourquoi : Tom veut que celui qui paye ne se sente pas totalement bloqué (2026-11-25). Elle arrive au calendrier, pas au mérite : ce n'est ni une récompense ni un achat.
   - L'accueil : une ligne native « Parenthèse », pastille brune au glyphe « ( ) », valeur « 1 sur 2 », « Ouvert jusqu'à 12:47 » ou « Retour le 9 déc. » (pastille grise). Aucun jeton dans la liste. La ligne disparaît quand les blocages sont suspendus.
@@ -71,7 +84,7 @@ Rayon 14 pt, continu, pour le bouton plein, le champ et la bannière. Le cadran 
   - Haptique : `.selection` à l'ouverture de la feuille, au choix de la limite et du rappel, impact moyen sur « Ouvrir 5 min », impact léger à 20 s et à 10 s, `.success` à l'ouverture, `.selection` sur « Annuler », `.error` si l'ouverture échoue. Jamais un coup par seconde : ce serait une machine à sous.
   - Refusé : la pièce d'or, la tranche cannelée, un jeton dans la liste, des confettis, un son, le gyroscope.
 - `delayedAlert` (`MainView.swift`) : l'explication du délai de 24 h au moment où il s'applique. L'onboarding le dit aussi une fois, avant le choix du temps et du verrou, parce que c'est là qu'il change la décision.
-- L'écran de blocage (`ShieldConfigurationExtension.swift`) : fond nuit, le hibou au cadenas (`owl-cadenas`, copié dans l'extension), un bouton blanc « Fermer ». Ses coins sont dessinés par iOS : on ne les règle pas.
+- L'écran de blocage (`ShieldConfigurationExtension.swift`) : fond nuit, le hibou de nuit au cadenas (copié dans l'extension), le nom de l'app, « À demain. », un bouton lume « Fermer ». Ses coins sont dessinés par iOS : on ne les règle pas.
 - Le rappel avant la fin : une notification à la moitié du temps (limite de 20 min et plus) et quand il reste 5 min (10 min et plus), une fois par jour chacune. Titre : le nom de la limite. Rien d'autre ne s'affiche : pas de compteur, pas de notification quand rien ne se passe. iOS déclenche les paliers lui-même, l'app ne tourne pas en fond. Deux réglages : « Me prévenir à la moitié » (oui par défaut) et « Me prévenir avant la fin » (Jamais, 5, 10, 15 ou 30 min, 5 par défaut). Les rappels sont « urgents » (Time Sensitive) : ils passent les modes Concentration. L'onboarding les demande sur un écran à lui, après le temps par jour : « Je te préviens avant la fin. », « Me prévenir » ou « Plus tard ». Si les notifications sont refusées, une ligne « Autoriser les notifications » ouvre les Réglages. Elle porte l'icône du hibou. Pas de Dynamic Island : iOS ne démarre une Live Activity que depuis l'app ouverte ou un push d'un serveur, et l'app n'a pas de serveur.
 - Le paywall (`PaywallView.swift`) : après l'onboarding, sans croix. Le hibou de garde, le titre « Tes limites tiennent, pour de bon. », la frise de l'essai (Aujourd'hui, Jour 5, Jour 7) seulement sur l'annuel, deux offres (« 1 an » présélectionné avec la pastille « 7 jours offerts », « À vie »), le bouton plein, le prix facturé dessous, puis « Restaurer · J'ai un code · Conditions · Confidentialité ». Le prix facturé est toujours le plus visible (règle Apple 3.1.2). Haptique : impact léger au choix d'une offre, moyen sur le bouton, `.success` quand l'achat est confirmé. La frise se replie en 0,45 s quand on choisit « À vie ».
 - L'onboarding (`OnboardingFlow.swift`) : un seul écran dont le contenu se remplace par un fondu flou, le bouton plein fixe en bas, une barre de progression fine. Le aha vient en deux écrans. D'abord le temps passé sur le téléphone par jour (4 choix), puis ce que ça fait en jours par an, un grand chiffre qui monte avec une vibration. Ensuite la maquette de l'écran de blocage, non interactive : « Quand ton temps est fini, l'app se ferme. » Pourquoi : chercher un bouton « Ignorer » ne parlait qu'à ceux qui ont déjà utilisé les limites d'Apple (Tom, 2026-11-21). Puis une question par écran : ce qui prend le plus de temps (un seul choix, une seule limite), Temps d'écran (une roue et « iOS ouvre sa fenêtre… » tant que la fenêtre d'Apple n'est pas là), les apps (une grande carte « Choisir les apps », puis leurs icônes et leurs noms, « Modifier »), le temps par jour, ou le site, puis les rappels et le verrou. Le début de journée vaut 04:00 et se règle sur l'accueil. La première installation s'applique tout de suite (rien n'existait à assouplir).
@@ -111,6 +124,7 @@ Le hibou de l'icône est la seule illustration. Dans l'app, il apparaît dans l'
 Lancer avec `-demo` (`-onboarding` pour le parcours d'accueil, `-demo -pass`, `-pass-sas`, `-pass-open` et `-pass-vide` pour la parenthèse), en clair puis en sombre, regarder chaque écran en vraie taille, cacher chaque texte avec le doigt. Chercher `Color.orange`, `.red` et `hourglass` dans `ios/` : il ne doit rien rester.
 
 ## Les mots
+- Coupe 75 % de ce que tu viens d'écrire. L'écran et l'interface parlent d'eux-mêmes : un titre court, et une ligne seulement si sans elle on se trompe. Pas d'explication de ce qu'on voit, pas de réassurance, pas de pied de section. Pourquoi : Tom (2026-11-29), « souvent tu écris bien trop et c'est inutile ».
 Relus par deux relecteurs Fable (copy-cutter et story-reviewer, 2026-11-21). Les mêmes mots partout :
 - « parenthèse », jamais « jeton », « joker » ni « pause » dans l'app. « Ouvrir », jamais « débloquer ».
 - « limite », jamais « règle ». « Changement prévu le … », jamais « assouplissement » ni « effectif ».

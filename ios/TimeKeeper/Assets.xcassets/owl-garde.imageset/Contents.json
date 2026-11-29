@@ -3,6 +3,16 @@
     {
       "filename" : "owl-garde.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "owl-garde-nuit.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {
