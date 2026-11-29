@@ -1,0 +1,182 @@
+{
+  "out": "../ipad/en",
+  "size": [
+    2064,
+    2752
+  ],
+  "raw": [
+    2064,
+    2752
+  ],
+  "head": {
+    "top": 130,
+    "thought": 130,
+    "answer": 90
+  },
+  "device": {
+    "x": 252,
+    "y": 640,
+    "w": 1560,
+    "bezel": 36,
+    "radius": 104,
+    "screenRadius": 72,
+    "island": false,
+    "statusBar": {
+      "always": false,
+      "h": 64,
+      "top": 0,
+      "left": 48,
+      "right": 48,
+      "font": 30,
+      "icons": 150
+    }
+  },
+  "shield": {
+    "scale": 2,
+    "out": "raw/shield-ipad-en.png",
+    "html": "shield-en.html"
+  },
+  "slides": [
+    {
+      "file": "01-encore-5-minutes",
+      "screen": "shot:ipad-en/1-accueil.png",
+      "loupe": {
+        "crop": [
+          480,
+          218,
+          900,
+          140
+        ],
+        "zoom": 2.0
+      },
+      "thought": "“In bed by eleven.”<br>Phone down at one.",
+      "answer": "A screen time limit that actually holds.",
+      "owl": {
+        "src": "owl/garde.png",
+        "x": 1180,
+        "y": 1820,
+        "h": 900
+      }
+    },
+    {
+      "file": "02-juste-fermer",
+      "screen": "raw/shield-ipad-en.png",
+      "dark": true,
+      "loupe": {
+        "crop": [
+          1032,
+          2548,
+          900,
+          200
+        ],
+        "zoom": 1.6,
+        "dy": -420
+      },
+      "thought": "“At midnight, I tap Ignore without thinking.”",
+      "answer": "Here, there’s only one button: Close.",
+      "owl": {
+        "src": "owl/montre.png",
+        "x": 140,
+        "y": 2160,
+        "h": 560
+      }
+    },
+    {
+      "file": "03-un-site-pas-le-navigateur",
+      "screen": "shot:ipad-en/3-sites.png",
+      "loupe": {
+        "crop": [
+          480,
+          1005,
+          900,
+          110
+        ],
+        "zoom": 2.0
+      },
+      "thought": "“One more YouTube video before bed.”",
+      "answer": "One site blocked in every browser.",
+      "owl": {
+        "src": "owl/cadenas.png",
+        "x": 1200,
+        "y": 1900,
+        "h": 820
+      }
+    },
+    {
+      "file": "04-assouplir-24h",
+      "screen": "shot:ipad-en/4-assouplissement.png",
+      "loupe": {
+        "crop": [
+          560,
+          220,
+          1080,
+          150
+        ],
+        "zoom": 1.8
+      },
+      "thought": "“At night, I raise my limit whenever it suits me.”",
+      "answer": "Loosening a rule takes 24 hours.",
+      "owl": {
+        "src": "owl/patient.png",
+        "x": 300,
+        "y": 1880,
+        "h": 840
+      }
+    },
+    {
+      "file": "05-impossible-a-supprimer",
+      "screen": "shot:ipad-en/5-reglages.png",
+      "loupe": {
+        "crop": [
+          1032,
+          883,
+          2000,
+          110
+        ],
+        "zoom": 1.3
+      },
+      "thought": "“I’ll just delete the app.”",
+      "answer": "Not this time: deletion is locked.",
+      "owl": {
+        "src": "owl/non.png",
+        "x": 1180,
+        "y": 1900,
+        "h": 820
+      }
+    },
+    {
+      "file": "06-nouvelle-journee",
+      "screen": "shot:ipad-en/5-reglages.png",
+      "loupe": {
+        "crop": [
+          1032,
+          764,
+          2000,
+          110
+        ],
+        "zoom": 1.3
+      },
+      "thought": "“At one in the morning, my counter’s already reset.”",
+      "answer": "Your day starts when you choose.",
+      "owl": {
+        "src": "owl/garde.png",
+        "x": 300,
+        "y": 1880,
+        "h": 840
+      }
+    },
+    {
+      "file": "07-ton-temps-te-revient",
+      "title": "Your evenings<br><em>are yours again</em>",
+      "line": "No account · No ads · Open source",
+      "thought": "“Tonight, I was in bed by eleven.”",
+      "owl": {
+        "src": "owl/lit.png",
+        "x": 632,
+        "y": 700,
+        "h": 800
+      }
+    }
+  ],
+  "lang": "en"
+}
