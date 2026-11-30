@@ -99,7 +99,7 @@ function closing(s) {
 
 function page(s, i) {
   const ph = RH * k;
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+  return `<!doctype html><html lang="${conf.lang ?? 'fr'}"><head><meta charset="utf-8"><style>
   @font-face{font-family:IS;src:url('${url('fonts/InstrumentSerif-Regular.woff2')}')}
   @font-face{font-family:IS;font-style:italic;src:url('${url('fonts/InstrumentSerif-Italic.woff2')}')}
   html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#070E24}
@@ -132,7 +132,7 @@ function page(s, i) {
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: RW / conf.shield.scale, height: RH / conf.shield.scale }, deviceScaleFactor: conf.shield.scale });
 const p = await ctx.newPage();
-await p.goto(url('shield.html'));
+await p.goto(url(conf.shield.html ?? 'shield.html'));
 await p.screenshot({ path: resolve(here, conf.shield.out) });
 
 const big = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });

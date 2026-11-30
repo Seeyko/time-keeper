@@ -75,51 +75,66 @@ Chaque capture part d'une phrase que la personne s'est déjà dite, puis montre 
 
 Les trois premières portent les mots cherchés : limite, temps d'écran, bloquer, site, navigateur.
 
-## Anglais (Royaume-Uni), lu aussi en France
+## Anglais (Royaume-Uni, États-Unis, Australie)
+
+L'app parle anglais depuis la PR #44 : la fiche anglaise suit la fiche française, sans la phrase « The app is in French for now ». « Parenthèse » se dit « Break ».
 
 En France, Apple lit aussi la fiche anglaise du Royaume-Uni : ses mots-clés sont en français pour gagner 100 octets.
 
-| Champ | Valeur | Taille |
-|---|---|---|
-| Nom | Time Keeper: Screen Time | 24 car. |
-| Sous-titre | Strict app & website blocker | 28 car. |
-| Mots-clés | procrastination,dopamine,scroll,minuteur,productivité,sommeil,distraction,discipline,habitude,pause | 100 octets |
-
-## Anglais (États-Unis, Australie)
-
-| Champ | Valeur | Taille |
-|---|---|---|
-| Nom | Time Keeper: Screen Time | 24 car. |
-| Sous-titre | Strict app & website blocker | 28 car. |
-| Mots-clés | limit,block,social,media,sleep,bedtime,night,scroll,detox,addiction,phone,browser,lock,dopamine | 95 octets |
-| Texte promotionnel | 11 pm, in bed. Your limit hits and there's no "Ignore" button: the app stays closed until morning. Try it free for 7 days. | 122 car. |
+| Champ | en-GB | en-US, en-AU | Taille |
+|---|---|---|---|
+| Nom | Time Keeper: Screen Time | Time Keeper: Screen Time | 24 car. |
+| Sous-titre | Strict app & website blocker | Strict app & website blocker | 28 car. |
+| Mots-clés | procrastination,dopamine,scroll,minuteur,productivité,sommeil,distraction,discipline,habitude,pause | limit,block,social,media,sleep,bedtime,night,scroll,detox,addiction,phone,browser,lock,dopamine | 100 / 95 octets |
+| Texte promotionnel | 11 pm, in bed. Your limit hits and there's no "Ignore" button: the app stays closed until morning. Try it free for 7 days. | idem | 122 car. |
 
 ### Description (en)
 
-Time Keeper limits your screen time and blocks websites, with no way to cheat in the moment. The app is in French for now.
+En en-GB et en-AU, « license » s'écrit « licence ».
 
-In bed at 11 pm, still on your phone at 1 am? You know the "Time limit" screen. You tap "Ignore" and keep scrolling. Here, that button doesn't exist.
+Time Keeper limits your screen time and blocks websites. No way to cheat in the moment.
+
+In bed by 11, still scrolling at 1? You know the "Time Limit" screen. You tap "Ignore" and keep going. Here, that button doesn't exist.
 
 LIMIT REACHED MEANS DONE FOR TODAY
-• One daily limit for a group of apps: for example 30 min of social media, across all of them.
-• When time is up, the app stays blocked until tomorrow. The block screen has a single button: "Close".
-• Pick when your day starts, 4 am for example, so your counter doesn't reset at midnight.
+• One daily limit for a group of apps, like 30 min of social media.
+• When time's up, they stay blocked until tomorrow. The block screen has one button: "Close".
+• Pick when your day starts, 4 am for example. Your counter doesn't reset at midnight.
 • Changing a limit doesn't reset the counter.
 
 ONE WEBSITE, NOT THE WHOLE BROWSER
-Block a specific website in every browser. The rest of the web stays open.
+Block youtube.com in every browser. The rest of the web stays open.
 
 STRICTER NOW, LOOSER IN 24 HOURS
-Lowering a limit or blocking a site applies at once. Raising a limit, removing an app or unblocking a site applies 24 hours later. You can also prevent app deletion, so uninstalling isn't a way out.
+Tightening a rule applies at once. Loosening one takes 24 hours. Lock app deletion, so uninstalling isn't a way out.
+
+A RARE BREAK
+Need 5 minutes on a blocked app? Take a Break, from the app only, never from the block screen. One every 14 days, never between 10 pm and 6 am.
 
 NO ACCOUNT, NO ADS
-Time Keeper runs on Apple's Screen Time. The code is open source, MIT licence.
+Runs on Apple's Screen Time. Open source, MIT license.
 
 Yearly subscription with a 7-day free trial, or a lifetime purchase.
 Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy: https://github.com/Seeyko/time-keeper/blob/main/PRIVACY.md
 
-Time Keeper asks for Screen Time access to block apps. Requires iOS 17.4 or later.
+Time Keeper needs Screen Time access to block apps. Requires iOS 17.4 or later.
+
+### Légendes des captures (en)
+
+Mêmes écrans et mêmes hiboux que la version française, l'app lancée en anglais. Sortie de `store/make/slides-en.json` et `slides-ipad-en.json`.
+
+| # | Ce qu'il se dit | La réponse |
+|---|---|---|
+| 1 | "In bed by eleven." Phone down at one. | A screen time limit that actually holds. |
+| 2 | "At midnight, I tap Ignore without thinking." | Here, there's only one button: Close. |
+| 3 | "One more YouTube video before bed." | One site blocked in every browser. |
+| 4 | "At night, I raise my limit whenever it suits me." | Loosening a rule takes 24 hours. |
+| 5 | "I'll just delete the app." | Not this time: deletion is locked. |
+| 6 | "At one in the morning, my counter's already reset." | Your day starts when you choose. |
+| 7 | "Tonight, I was in bed by eleven." | Your evenings are yours again. No account · No ads · Open source |
+
+Les heures s'écrivent en lettres sur les captures : le 1 d'Instrument Serif se lit comme un l.
 
 ## Liens (toutes les langues)
 
@@ -135,6 +150,7 @@ Time Keeper asks for Screen Time access to block apps. Requires iOS 17.4 or late
 - Relevé de la fiche deux fois par semaine.
 
 ## Journal
+- 2026-11-29 : fiche anglaise alignée sur l'app traduite (PR #44), captures anglaises, la parenthèse (Break) dans la description.
 - 2026-11-23 : fiche, légendes et vidéo réécrites pour les jeunes actifs couche-tard, captures refaites sur l'app au style des Réglages.
 - 2026-11-21 : première fiche complète, 7 captures sur fond cadran.
 - 2026-11-22 : l'app devient payante : capture 6 remplacée (heure de début de journée), « gratuit » et les promesses de confidentialité retirés en attendant la décision sur l'analytique.

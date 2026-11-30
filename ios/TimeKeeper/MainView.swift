@@ -281,6 +281,7 @@ extension View {
 
 extension DayStart {
     var shown: String {
+        if !spansMidnight { return String(localized: "minuit") }
         let date = Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: Date()) ?? Date()
         return date.formatted(date: .omitted, time: .shortened)
     }
