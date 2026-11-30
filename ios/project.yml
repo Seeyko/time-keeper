@@ -7,6 +7,11 @@ options:
   createIntermediateGroups: true
   developmentLanguage: fr
 
+packages:
+  PostHog:
+    url: https://github.com/PostHog/posthog-ios
+    exactVersion: 3.97.2
+
 settings:
   base:
     DEVELOPMENT_TEAM: 8564ATFAJQ
@@ -63,6 +68,7 @@ targets:
           PROVISIONING_PROFILE_SPECIFIER: Time Keeper App Store
           CODE_SIGN_IDENTITY: Apple Distribution
     dependencies:
+      - package: PostHog
       - target: TimeKeeperMonitor
       - target: TimeKeeperShieldConfig
       - target: TimeKeeperShieldAction

@@ -15,11 +15,16 @@ enum Analytics {
     static func start() {
         Telemetry.adopt(.standard)
         Telemetry.channel = channel
+        guard !muted else { return }
+        Crashes.start()
     }
 
     static var enabled: Bool {
         get { Telemetry.enabled }
-        set { Telemetry.enabled = newValue }
+        set {
+            Telemetry.enabled = newValue
+            Crashes.apply(newValue)
+        }
     }
 
     static var channel: String {
