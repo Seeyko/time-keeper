@@ -8,27 +8,50 @@
 
 /* Begin PBXBuildFile section */
 		005B0E91A648571F61B3FBEB /* GroupEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9383011F905012DDD0B2B6A9 /* GroupEditorView.swift */; };
+		0ACC323889011BA62022384A /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B1CF743F010BD9DC557F4570 /* AppShortcuts.xcstrings */; };
 		0BFB7D827850435BBC31C563 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 828BBDD4382219E02C5ED2D9 /* MainView.swift */; };
 		0CAD474273E5D10355283C2C /* Rules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54DFC4114B884004CC41B5D2 /* Rules.swift */; };
 		12B00A60534AFBBCA9E1F86B /* Pass.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8967FE40099DA601E0EAD92 /* Pass.swift */; };
 		16E0802369EB9A210ADC5B69 /* TimeKeeperShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 816EB5BB67769480F91BCA8C /* TimeKeeperShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		19F80EBEE4EA316379CAD8E2 /* TelemetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7829633A89EBF6835BD1B3B2 /* TelemetryTests.swift */; };
+		1F9BD2F62D7433EE9F9A7456 /* RulesExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE554F0D5A415E6389FD5CB /* RulesExport.swift */; };
 		2BF2E8D51A9548D65E08CB8C /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A808CABF3CDF7C98CB4380C /* Reminder.swift */; };
 		2C2BB6B5905F2186059EDCC7 /* jeton.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 7EA5178C3E358AE8F026624D /* jeton.usdz */; };
 		2F10293ED2232843B1711886 /* env.hdr in Resources */ = {isa = PBXBuildFile; fileRef = 9A226F96C5D64BF5BAF1B021 /* env.hdr */; };
 		2F619EFE7AAD17248EA71147 /* AccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B56366CD559483D922C273E8 /* AccessView.swift */; };
 		33D8D20C1C526D1CAB5BA1A1 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AD3B46068D60F11BD6E072 /* Engine.swift */; };
 		356538ABECDFEE365BED1AC9 /* FlatPassToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = D612D1A7F945992E1D646D2B /* FlatPassToken.swift */; };
+		35FBC30CF3FE883A1423708C /* SharedStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F25BB5C47B31C68FFEAD3A /* SharedStorage.swift */; };
 		3AF6B22C5508BA2B969070BA /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 798B9B60F4D7071DC2C9DD83 /* Theme.swift */; };
+		3D3155CE2B888887EE213A62 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5353244444AF223BFDF0F101 /* Intents.swift */; };
+		42B1C7ED049EE3B4423E7488 /* Watch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 520EDF73619EDBCB7F4D0178 /* Watch.swift */; };
+		46B3B92F702046A063012AEB /* env-nuit.png in Resources */ = {isa = PBXBuildFile; fileRef = 8A737A3220548FD9DAE43A51 /* env-nuit.png */; };
+		49FA8C6A0D47482D16A1C207 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DC4793D726A3A459B59E559D /* Localizable.xcstrings */; };
 		4E4F8FA542B1F32C14DEF268 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = D54B7D56A4AB3DE9BD4C5140 /* Analytics.swift */; };
+		50A1FCDD4500823FEDF3FCF1 /* TimeKeeperWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 85BC04F3D84EC944A69C08E2 /* TimeKeeperWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		56CDBA49284CED02073147C7 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DC4793D726A3A459B59E559D /* Localizable.xcstrings */; };
 		56F677571F5571A7397A05DD /* SharedStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F25BB5C47B31C68FFEAD3A /* SharedStorage.swift */; };
+		5AF3CB2498A0875D01CEC9A8 /* ReviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82ABF584E96B52D367EC6E08 /* ReviewTests.swift */; };
+		5E644BDB066B6549471D8C91 /* Rules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54DFC4114B884004CC41B5D2 /* Rules.swift */; };
+		5FCBE8997271D9371398BD7D /* Telemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8980110BCC19612F1F1615D /* Telemetry.swift */; };
+		6066BF7E4ACC2BFA5BB53178 /* FocusBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA6970EA32DF42D97BB9926 /* FocusBlock.swift */; };
+		6681718B24BDB74F1135B969 /* ExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAE57BB8809D6D3BF92E4905 /* ExportTests.swift */; };
+		678A398D946D82F11CA6424C /* RulesExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE554F0D5A415E6389FD5CB /* RulesExport.swift */; };
+		69C2AB6E3FFA34069AB193BE /* ParentheseAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5917293D778A7DEFCAFA959 /* ParentheseAttributes.swift */; };
+		6A7168A91049A733AFC0CE5E /* WatchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBEA89EAFBEC891D8555CF9A /* WatchTests.swift */; };
+		6CDD972A0BDD102EF6BC44EA /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37DAC263614F3C062A6DD79B /* AppRouter.swift */; };
 		6E8EABDBD324D8067B7E6AA7 /* TokenRig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FEE20447D1E74DB8CEA3A33 /* TokenRig.swift */; };
+		75AAEE862F359F8F7A202C67 /* FocusBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA6970EA32DF42D97BB9926 /* FocusBlock.swift */; };
 		7ADC1EFBA63776BC0C6DD6FB /* ShieldActionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1001C02E73CBADFC6B1ED2C8 /* ShieldActionExtension.swift */; };
 		7E122CADD6F2B37485CFF696 /* Pass.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8967FE40099DA601E0EAD92 /* Pass.swift */; };
 		7FF6CA506A45252A89A754FA /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 219E2D9D530A014A173CAB69 /* Store.swift */; };
 		887EA25C5B8747907A4EBF22 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C7545C5C79393B0D39779E49 /* Assets.xcassets */; };
 		8B62DA11C01435087DD3A389 /* TimeKeeperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFA3FBF9FA08DB0AEA440371 /* TimeKeeperApp.swift */; };
+		8D4689F0ED78E11DEDDD9694 /* Telemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8980110BCC19612F1F1615D /* Telemetry.swift */; };
+		8DE890BB384F472B6BC64102 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DC4793D726A3A459B59E559D /* Localizable.xcstrings */; };
 		8E7330C6600F755A4B3DF366 /* TokenModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C21A39EAFAF5409AFA393E /* TokenModel.swift */; };
 		906AF459DA95A99D966F0442 /* RulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24BFE1784245BBF04E121E29 /* RulesTests.swift */; };
+		930F37CA2852AD8F62C8D15A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DC4793D726A3A459B59E559D /* Localizable.xcstrings */; };
 		9420B08D980F5B9AF10B739B /* PassModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50D6DB8C28DAB9E933FEE5FF /* PassModel.swift */; };
 		942F8EE0A565EF68B9CF77D7 /* TimeKeeperShieldConfig.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 61D73A4EE6DDFFC3948F7E01 /* TimeKeeperShieldConfig.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		975526108C5E25AF7FE2A3E5 /* ShieldConfigurationExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C66DAEC8274E5D183AF5A1D5 /* ShieldConfigurationExtension.swift */; };
@@ -37,19 +60,37 @@
 		9BD95244BE7FC5EB199BE65C /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AD3B46068D60F11BD6E072 /* Engine.swift */; };
 		A2A73F50C9B55901AC577E24 /* TimeKeeperMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CA30C0929FE5AA3A28ECF906 /* TimeKeeperMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A37A5CD66C9C25B68F344509 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21AED8718E1FD59658A0F6F1 /* FeedbackView.swift */; };
+		A3DEA7D7029FECB95C67881B /* Watch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 520EDF73619EDBCB7F4D0178 /* Watch.swift */; };
 		AE073131E3177EF345C6D154 /* DeviceActivityMonitorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2189A5CCB346E488A5C40B75 /* DeviceActivityMonitorExtension.swift */; };
 		B28C4379320F215FD06BD2F2 /* PassToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2507ABDBF17928123CCC3C /* PassToken.swift */; };
+		B3F1DC751C1BD57850BBEAF4 /* ParentheseAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5917293D778A7DEFCAFA959 /* ParentheseAttributes.swift */; };
 		BA9E36B506DF80EF9618EFBC /* PassSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76CBF65297291A42D3ACA612 /* PassSheet.swift */; };
 		BD05C488DFBB68E14EEEE8C7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D495CD1379BAFC7B5B323A9 /* SettingsView.swift */; };
+		BF7211E09C5559E49F86F3C6 /* Telemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8980110BCC19612F1F1615D /* Telemetry.swift */; };
+		C395A730F953F4EEC6188F3E /* CrashTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B374A4740E8913A687251C68 /* CrashTests.swift */; };
+		C4A2FB9694194376E5FF42AD /* RulesExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE554F0D5A415E6389FD5CB /* RulesExport.swift */; };
+		C50C62A19E68C5E4088E1448 /* ReviewAsk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63733CD076F324B11CCAE933 /* ReviewAsk.swift */; };
 		C6C174523400F45178F14F37 /* Rules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54DFC4114B884004CC41B5D2 /* Rules.swift */; };
 		C9264B7E8C30BEAD850AE050 /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A808CABF3CDF7C98CB4380C /* Reminder.swift */; };
 		CBBF18994888FC4118E54A97 /* TokenScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D13BD70BBD407BD95395EF /* TokenScene.swift */; };
+		CE73693180FD585F4547B104 /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F1A7A46C42B2A0E09275BC /* Widgets.swift */; };
+		D0A442D030999A0959CBFF38 /* Crashes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9606942D07653D4E21421683 /* Crashes.swift */; };
+		D311D355AC27C77C0F3EDAE1 /* ParentheseActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A135AF94EE854CAB74156CE /* ParentheseActivity.swift */; };
 		D3FB132E0A0155BDC9D34A10 /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46E775367B0D27121A835BF8 /* OnboardingFlow.swift */; };
+		D42BC23859DAD52351917E4F /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AD3B46068D60F11BD6E072 /* Engine.swift */; };
+		D64F157D234F2C2673E3F8F2 /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A808CABF3CDF7C98CB4380C /* Reminder.swift */; };
+		DBF94D174160BCA665407AE4 /* FocusBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA6970EA32DF42D97BB9926 /* FocusBlock.swift */; };
 		E2EDBC52AD9B8B6948816D4B /* PassTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D77FE128243E1574A116BB /* PassTests.swift */; };
+		E6C10CB6D8B4586812967EFB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2AD868B9159D94D911B0893B /* PrivacyInfo.xcprivacy */; };
+		E8981CA02E80C4A2CA1EAC57 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 97219009380FC0C9AA60A2FC /* PrivacyInfo.xcprivacy */; };
+		E8BDBC486DE5E89491F614A4 /* ShareItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = C352806FC3303B08FCBB8683 /* ShareItems.swift */; };
 		ECFCF9731EFAEBB69CD8A112 /* PaywallTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D0C35AB6FD91D3F052263E /* PaywallTests.swift */; };
 		ED5FE77E85440F99EA6F3B13 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE74379BA1ECEB33C99DD36B /* PaywallView.swift */; };
 		F04F9A769F9E19BB14C869D9 /* SharedStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F25BB5C47B31C68FFEAD3A /* SharedStorage.swift */; };
+		FA54647424F9317699CEAABF /* Watch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 520EDF73619EDBCB7F4D0178 /* Watch.swift */; };
+		FBA86B99D9C29265E971477C /* PostHog in Frameworks */ = {isa = PBXBuildFile; productRef = C19A0E72CAFD494C71D9C010 /* PostHog */; };
 		FC16AFF14C2097AE7D51E238 /* DomainsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7802EBC8AFAD537D79DFC8 /* DomainsView.swift */; };
+		FD500E6566E03AC13BB87837 /* Pass.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8967FE40099DA601E0EAD92 /* Pass.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -81,6 +122,13 @@
 			remoteGlobalIDString = F87925519FAA613D15E8FDE0;
 			remoteInfo = TimeKeeperMonitor;
 		};
+		CA0BBE9F485AAEA80A8BBF26 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B27710043117EDC34437D683 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EC2078B8E0A85BD2BA3B67A1;
+			remoteInfo = TimeKeeperWidgets;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -93,6 +141,7 @@
 				A2A73F50C9B55901AC577E24 /* TimeKeeperMonitor.appex in Embed Foundation Extensions */,
 				942F8EE0A565EF68B9CF77D7 /* TimeKeeperShieldConfig.appex in Embed Foundation Extensions */,
 				16E0802369EB9A210ADC5B69 /* TimeKeeperShieldAction.appex in Embed Foundation Extensions */,
+				50A1FCDD4500823FEDF3FCF1 /* TimeKeeperWidgets.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -111,54 +160,95 @@
 		24BFE1784245BBF04E121E29 /* RulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesTests.swift; sourceTree = "<group>"; };
 		28591F6C7DA3705210D3D114 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2A808CABF3CDF7C98CB4380C /* Reminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminder.swift; sourceTree = "<group>"; };
+		2AD868B9159D94D911B0893B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2AE554F0D5A415E6389FD5CB /* RulesExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesExport.swift; sourceTree = "<group>"; };
+		37DAC263614F3C062A6DD79B /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
 		46E775367B0D27121A835BF8 /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlow.swift; sourceTree = "<group>"; };
 		4B2507ABDBF17928123CCC3C /* PassToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassToken.swift; sourceTree = "<group>"; };
 		4FEE20447D1E74DB8CEA3A33 /* TokenRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenRig.swift; sourceTree = "<group>"; };
 		50D6DB8C28DAB9E933FEE5FF /* PassModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassModel.swift; sourceTree = "<group>"; };
+		520EDF73619EDBCB7F4D0178 /* Watch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Watch.swift; sourceTree = "<group>"; };
+		5353244444AF223BFDF0F101 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
 		54DFC4114B884004CC41B5D2 /* Rules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rules.swift; sourceTree = "<group>"; };
+		5FA6970EA32DF42D97BB9926 /* FocusBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusBlock.swift; sourceTree = "<group>"; };
 		61D73A4EE6DDFFC3948F7E01 /* TimeKeeperShieldConfig.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TimeKeeperShieldConfig.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		63733CD076F324B11CCAE933 /* ReviewAsk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewAsk.swift; sourceTree = "<group>"; };
+		6413BA6636BAE46FE04F361B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6A135AF94EE854CAB74156CE /* ParentheseActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentheseActivity.swift; sourceTree = "<group>"; };
 		6CCBEEC30CF8F24FCDB5D40E /* TimeKeeperTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TimeKeeperTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		76CBF65297291A42D3ACA612 /* PassSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassSheet.swift; sourceTree = "<group>"; };
+		7829633A89EBF6835BD1B3B2 /* TelemetryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryTests.swift; sourceTree = "<group>"; };
 		798B9B60F4D7071DC2C9DD83 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		7EA5178C3E358AE8F026624D /* jeton.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = jeton.usdz; sourceTree = "<group>"; };
 		816EB5BB67769480F91BCA8C /* TimeKeeperShieldAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TimeKeeperShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		828BBDD4382219E02C5ED2D9 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		82ABF584E96B52D367EC6E08 /* ReviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewTests.swift; sourceTree = "<group>"; };
+		85BC04F3D84EC944A69C08E2 /* TimeKeeperWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TimeKeeperWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A737A3220548FD9DAE43A51 /* env-nuit.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "env-nuit.png"; sourceTree = "<group>"; };
 		9383011F905012DDD0B2B6A9 /* GroupEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupEditorView.swift; sourceTree = "<group>"; };
 		9492ABC70DD6CED6696BF726 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9606942D07653D4E21421683 /* Crashes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Crashes.swift; sourceTree = "<group>"; };
+		97219009380FC0C9AA60A2FC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		9A226F96C5D64BF5BAF1B021 /* env.hdr */ = {isa = PBXFileReference; path = env.hdr; sourceTree = "<group>"; };
 		A4F25BB5C47B31C68FFEAD3A /* SharedStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStorage.swift; sourceTree = "<group>"; };
 		A7D0C35AB6FD91D3F052263E /* PaywallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallTests.swift; sourceTree = "<group>"; };
 		AFA3FBF9FA08DB0AEA440371 /* TimeKeeperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeKeeperApp.swift; sourceTree = "<group>"; };
 		B10619A96CD9DD2EBB0FF5C9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B1CF743F010BD9DC557F4570 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		B374A4740E8913A687251C68 /* CrashTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashTests.swift; sourceTree = "<group>"; };
 		B50E142C4310B9631FB1E67A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		B56366CD559483D922C273E8 /* AccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessView.swift; sourceTree = "<group>"; };
 		B8967FE40099DA601E0EAD92 /* Pass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pass.swift; sourceTree = "<group>"; };
 		BAB7025B6D995B1979B5A741 /* TimeKeeper.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TimeKeeper.entitlements; sourceTree = "<group>"; };
+		C352806FC3303B08FCBB8683 /* ShareItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareItems.swift; sourceTree = "<group>"; };
 		C66DAEC8274E5D183AF5A1D5 /* ShieldConfigurationExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldConfigurationExtension.swift; sourceTree = "<group>"; };
 		C7545C5C79393B0D39779E49 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C77AD7E65FE0F596C91A3D04 /* TimeKeeperWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TimeKeeperWidgets.entitlements; sourceTree = "<group>"; };
 		CA30C0929FE5AA3A28ECF906 /* TimeKeeperMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TimeKeeperMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CBEA89EAFBEC891D8555CF9A /* WatchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchTests.swift; sourceTree = "<group>"; };
 		CE68072114BB23039E0B2262 /* env.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = env.png; sourceTree = "<group>"; };
 		CE74379BA1ECEB33C99DD36B /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		D1AD3B46068D60F11BD6E072 /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
 		D54B7D56A4AB3DE9BD4C5140 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
 		D612D1A7F945992E1D646D2B /* FlatPassToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlatPassToken.swift; sourceTree = "<group>"; };
 		D7D77FE128243E1574A116BB /* PassTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassTests.swift; sourceTree = "<group>"; };
+		D8F1A7A46C42B2A0E09275BC /* Widgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widgets.swift; sourceTree = "<group>"; };
+		DC4793D726A3A459B59E559D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		E0D13BD70BBD407BD95395EF /* TokenScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenScene.swift; sourceTree = "<group>"; };
+		E5917293D778A7DEFCAFA959 /* ParentheseAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentheseAttributes.swift; sourceTree = "<group>"; };
 		E5C21A39EAFAF5409AFA393E /* TokenModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenModel.swift; sourceTree = "<group>"; };
+		E8980110BCC19612F1F1615D /* Telemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Telemetry.swift; sourceTree = "<group>"; };
 		EE278922667D82B311597FFF /* TimeKeeperShieldConfig.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TimeKeeperShieldConfig.entitlements; sourceTree = "<group>"; };
 		F766C10929FB6044FDF77FC9 /* TimeKeeper.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TimeKeeper.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA1A5FF1CFDBD62BBCA1A18C /* TimeKeeperShieldAction.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TimeKeeperShieldAction.entitlements; sourceTree = "<group>"; };
+		FAE57BB8809D6D3BF92E4905 /* ExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3393EEB79B480007E95F4AE6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FBA86B99D9C29265E971477C /* PostHog in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		0FBCFF643A7F53ED97C4B5D9 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
 				D1AD3B46068D60F11BD6E072 /* Engine.swift */,
+				5FA6970EA32DF42D97BB9926 /* FocusBlock.swift */,
+				DC4793D726A3A459B59E559D /* Localizable.xcstrings */,
 				B8967FE40099DA601E0EAD92 /* Pass.swift */,
 				2A808CABF3CDF7C98CB4380C /* Reminder.swift */,
 				54DFC4114B884004CC41B5D2 /* Rules.swift */,
+				2AE554F0D5A415E6389FD5CB /* RulesExport.swift */,
 				A4F25BB5C47B31C68FFEAD3A /* SharedStorage.swift */,
+				E8980110BCC19612F1F1615D /* Telemetry.swift */,
+				520EDF73619EDBCB7F4D0178 /* Watch.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -171,6 +261,7 @@
 				816EB5BB67769480F91BCA8C /* TimeKeeperShieldAction.appex */,
 				61D73A4EE6DDFFC3948F7E01 /* TimeKeeperShieldConfig.appex */,
 				6CCBEEC30CF8F24FCDB5D40E /* TimeKeeperTests.xctest */,
+				85BC04F3D84EC944A69C08E2 /* TimeKeeperWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -190,9 +281,21 @@
 			children = (
 				2189A5CCB346E488A5C40B75 /* DeviceActivityMonitorExtension.swift */,
 				9492ABC70DD6CED6696BF726 /* Info.plist */,
+				2AD868B9159D94D911B0893B /* PrivacyInfo.xcprivacy */,
 				11F6A353DE3B37F3AC7473FF /* TimeKeeperMonitor.entitlements */,
 			);
 			path = TimeKeeperMonitor;
+			sourceTree = "<group>";
+		};
+		90339FFBBB03FAE0481718FF /* TimeKeeperWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				6413BA6636BAE46FE04F361B /* Info.plist */,
+				E5917293D778A7DEFCAFA959 /* ParentheseAttributes.swift */,
+				C77AD7E65FE0F596C91A3D04 /* TimeKeeperWidgets.entitlements */,
+				D8F1A7A46C42B2A0E09275BC /* Widgets.swift */,
+			);
+			path = TimeKeeperWidgets;
 			sourceTree = "<group>";
 		};
 		9B9EC749B959727BB393A6D3 /* TimeKeeper */ = {
@@ -200,19 +303,27 @@
 			children = (
 				B56366CD559483D922C273E8 /* AccessView.swift */,
 				D54B7D56A4AB3DE9BD4C5140 /* Analytics.swift */,
+				37DAC263614F3C062A6DD79B /* AppRouter.swift */,
+				B1CF743F010BD9DC557F4570 /* AppShortcuts.xcstrings */,
 				B10619A96CD9DD2EBB0FF5C9 /* Assets.xcassets */,
+				9606942D07653D4E21421683 /* Crashes.swift */,
 				0D7802EBC8AFAD537D79DFC8 /* DomainsView.swift */,
 				21AED8718E1FD59658A0F6F1 /* FeedbackView.swift */,
 				D612D1A7F945992E1D646D2B /* FlatPassToken.swift */,
 				9383011F905012DDD0B2B6A9 /* GroupEditorView.swift */,
 				B50E142C4310B9631FB1E67A /* Info.plist */,
+				5353244444AF223BFDF0F101 /* Intents.swift */,
 				828BBDD4382219E02C5ED2D9 /* MainView.swift */,
 				46E775367B0D27121A835BF8 /* OnboardingFlow.swift */,
+				6A135AF94EE854CAB74156CE /* ParentheseActivity.swift */,
 				50D6DB8C28DAB9E933FEE5FF /* PassModel.swift */,
 				76CBF65297291A42D3ACA612 /* PassSheet.swift */,
 				4B2507ABDBF17928123CCC3C /* PassToken.swift */,
 				CE74379BA1ECEB33C99DD36B /* PaywallView.swift */,
+				97219009380FC0C9AA60A2FC /* PrivacyInfo.xcprivacy */,
+				63733CD076F324B11CCAE933 /* ReviewAsk.swift */,
 				0D495CD1379BAFC7B5B323A9 /* SettingsView.swift */,
+				C352806FC3303B08FCBB8683 /* ShareItems.swift */,
 				219E2D9D530A014A173CAB69 /* Store.swift */,
 				798B9B60F4D7071DC2C9DD83 /* Theme.swift */,
 				BAB7025B6D995B1979B5A741 /* TimeKeeper.entitlements */,
@@ -231,6 +342,7 @@
 				72647AB52B30F4B0F88CB065 /* TimeKeeperShieldAction */,
 				FDB54EF842862EFDE8CD6A0D /* TimeKeeperShieldConfig */,
 				BEEA5A7E91F4DF728B105336 /* TimeKeeperTests */,
+				90339FFBBB03FAE0481718FF /* TimeKeeperWidgets */,
 				6E5CD939387DCCE6D1AFD8FC /* Products */,
 			);
 			sourceTree = "<group>";
@@ -238,9 +350,14 @@
 		BEEA5A7E91F4DF728B105336 /* TimeKeeperTests */ = {
 			isa = PBXGroup;
 			children = (
+				B374A4740E8913A687251C68 /* CrashTests.swift */,
+				FAE57BB8809D6D3BF92E4905 /* ExportTests.swift */,
 				D7D77FE128243E1574A116BB /* PassTests.swift */,
 				A7D0C35AB6FD91D3F052263E /* PaywallTests.swift */,
+				82ABF584E96B52D367EC6E08 /* ReviewTests.swift */,
 				24BFE1784245BBF04E121E29 /* RulesTests.swift */,
+				7829633A89EBF6835BD1B3B2 /* TelemetryTests.swift */,
+				CBEA89EAFBEC891D8555CF9A /* WatchTests.swift */,
 			);
 			path = TimeKeeperTests;
 			sourceTree = "<group>";
@@ -248,6 +365,7 @@
 		BF42A69AF4A789D4A895060A /* Token3D */ = {
 			isa = PBXGroup;
 			children = (
+				8A737A3220548FD9DAE43A51 /* env-nuit.png */,
 				9A226F96C5D64BF5BAF1B021 /* env.hdr */,
 				CE68072114BB23039E0B2262 /* env.png */,
 				7EA5178C3E358AE8F026624D /* jeton.usdz */,
@@ -313,6 +431,7 @@
 			buildPhases = (
 				E3E26557277AEBF3492FB186 /* Sources */,
 				93DB94511F2E9AEB602B7E99 /* Resources */,
+				3393EEB79B480007E95F4AE6 /* Frameworks */,
 				7AA1B21B7EF35CD0FE8E206B /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -321,19 +440,40 @@
 				D9DB556FB9527F980EA91786 /* PBXTargetDependency */,
 				D38802F0FADDE25A51847006 /* PBXTargetDependency */,
 				158E84602B8C17C3A7B969F4 /* PBXTargetDependency */,
+				1F79283923B06571EF6CD061 /* PBXTargetDependency */,
 			);
 			name = TimeKeeper;
 			packageProductDependencies = (
+				C19A0E72CAFD494C71D9C010 /* PostHog */,
 			);
 			productName = TimeKeeper;
 			productReference = F766C10929FB6044FDF77FC9 /* TimeKeeper.app */;
 			productType = "com.apple.product-type.application";
+		};
+		EC2078B8E0A85BD2BA3B67A1 /* TimeKeeperWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 13BE350D164ED3C3763759B6 /* Build configuration list for PBXNativeTarget "TimeKeeperWidgets" */;
+			buildPhases = (
+				7116DD80C8433D801F9E6038 /* Sources */,
+				1C71677242F81A19BD581C72 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TimeKeeperWidgets;
+			packageProductDependencies = (
+			);
+			productName = TimeKeeperWidgets;
+			productReference = 85BC04F3D84EC944A69C08E2 /* TimeKeeperWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		F87925519FAA613D15E8FDE0 /* TimeKeeperMonitor */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 34B4B98442EA447D44AEF752 /* Build configuration list for PBXNativeTarget "TimeKeeperMonitor" */;
 			buildPhases = (
 				D1FAE4AB43FDF4F2E5B513A6 /* Sources */,
+				0287796AC7CA707D72C9BC7C /* Resources */,
 			);
 			buildRules = (
 			);
@@ -382,6 +522,9 @@
 					DCF58C62E29FF3FC8D69EA40 = {
 						DevelopmentTeam = 8564ATFAJQ;
 					};
+					EC2078B8E0A85BD2BA3B67A1 = {
+						DevelopmentTeam = 8564ATFAJQ;
+					};
 					F87925519FAA613D15E8FDE0 = {
 						DevelopmentTeam = 8564ATFAJQ;
 					};
@@ -395,10 +538,14 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				en,
 				fr,
 			);
 			mainGroup = A8DE67D1213CF63F1883F7D8;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AA9822B0F76863C12F0576E5 /* XCRemoteSwiftPackageReference "posthog-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 6E5CD939387DCCE6D1AFD8FC /* Products */;
 			projectDirPath = "";
@@ -408,17 +555,36 @@
 				F87925519FAA613D15E8FDE0 /* TimeKeeperMonitor */,
 				A37F61EA33B7807704A7ABC2 /* TimeKeeperShieldConfig */,
 				5A1353134019A1648C35E4CC /* TimeKeeperShieldAction */,
+				EC2078B8E0A85BD2BA3B67A1 /* TimeKeeperWidgets */,
 				F9B27E4E714711E672531597 /* TimeKeeperTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		0287796AC7CA707D72C9BC7C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				56CDBA49284CED02073147C7 /* Localizable.xcstrings in Resources */,
+				E6C10CB6D8B4586812967EFB /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		15E753D0A7E248710E11FD70 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				887EA25C5B8747907A4EBF22 /* Assets.xcassets in Resources */,
+				8DE890BB384F472B6BC64102 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1C71677242F81A19BD581C72 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				930F37CA2852AD8F62C8D15A /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -426,7 +592,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0ACC323889011BA62022384A /* AppShortcuts.xcstrings in Resources */,
 				983F8A0FC39093ABC3464EB7 /* Assets.xcassets in Resources */,
+				49FA8C6A0D47482D16A1C207 /* Localizable.xcstrings in Resources */,
+				E8981CA02E80C4A2CA1EAC57 /* PrivacyInfo.xcprivacy in Resources */,
+				46B3B92F702046A063012AEB /* env-nuit.png in Resources */,
 				2F10293ED2232843B1711886 /* env.hdr in Resources */,
 				998B66FF753E80BB4CC1230E /* env.png in Resources */,
 				2C2BB6B5905F2186059EDCC7 /* jeton.usdz in Resources */,
@@ -448,9 +618,32 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C395A730F953F4EEC6188F3E /* CrashTests.swift in Sources */,
+				6681718B24BDB74F1135B969 /* ExportTests.swift in Sources */,
 				E2EDBC52AD9B8B6948816D4B /* PassTests.swift in Sources */,
 				ECFCF9731EFAEBB69CD8A112 /* PaywallTests.swift in Sources */,
+				5AF3CB2498A0875D01CEC9A8 /* ReviewTests.swift in Sources */,
 				906AF459DA95A99D966F0442 /* RulesTests.swift in Sources */,
+				19F80EBEE4EA316379CAD8E2 /* TelemetryTests.swift in Sources */,
+				6A7168A91049A733AFC0CE5E /* WatchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7116DD80C8433D801F9E6038 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D42BC23859DAD52351917E4F /* Engine.swift in Sources */,
+				6066BF7E4ACC2BFA5BB53178 /* FocusBlock.swift in Sources */,
+				B3F1DC751C1BD57850BBEAF4 /* ParentheseAttributes.swift in Sources */,
+				FD500E6566E03AC13BB87837 /* Pass.swift in Sources */,
+				D64F157D234F2C2673E3F8F2 /* Reminder.swift in Sources */,
+				5E644BDB066B6549471D8C91 /* Rules.swift in Sources */,
+				C4A2FB9694194376E5FF42AD /* RulesExport.swift in Sources */,
+				35FBC30CF3FE883A1423708C /* SharedStorage.swift in Sources */,
+				5FCBE8997271D9371398BD7D /* Telemetry.swift in Sources */,
+				A3DEA7D7029FECB95C67881B /* Watch.swift in Sources */,
+				CE73693180FD585F4547B104 /* Widgets.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -468,10 +661,14 @@
 			files = (
 				AE073131E3177EF345C6D154 /* DeviceActivityMonitorExtension.swift in Sources */,
 				9BD95244BE7FC5EB199BE65C /* Engine.swift in Sources */,
+				75AAEE862F359F8F7A202C67 /* FocusBlock.swift in Sources */,
 				7E122CADD6F2B37485CFF696 /* Pass.swift in Sources */,
 				2BF2E8D51A9548D65E08CB8C /* Reminder.swift in Sources */,
 				0CAD474273E5D10355283C2C /* Rules.swift in Sources */,
+				678A398D946D82F11CA6424C /* RulesExport.swift in Sources */,
 				56F677571F5571A7397A05DD /* SharedStorage.swift in Sources */,
+				BF7211E09C5559E49F86F3C6 /* Telemetry.swift in Sources */,
+				FA54647424F9317699CEAABF /* Watch.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -481,28 +678,39 @@
 			files = (
 				2F619EFE7AAD17248EA71147 /* AccessView.swift in Sources */,
 				4E4F8FA542B1F32C14DEF268 /* Analytics.swift in Sources */,
+				6CDD972A0BDD102EF6BC44EA /* AppRouter.swift in Sources */,
+				D0A442D030999A0959CBFF38 /* Crashes.swift in Sources */,
 				FC16AFF14C2097AE7D51E238 /* DomainsView.swift in Sources */,
 				33D8D20C1C526D1CAB5BA1A1 /* Engine.swift in Sources */,
 				A37A5CD66C9C25B68F344509 /* FeedbackView.swift in Sources */,
 				356538ABECDFEE365BED1AC9 /* FlatPassToken.swift in Sources */,
+				DBF94D174160BCA665407AE4 /* FocusBlock.swift in Sources */,
 				005B0E91A648571F61B3FBEB /* GroupEditorView.swift in Sources */,
+				3D3155CE2B888887EE213A62 /* Intents.swift in Sources */,
 				0BFB7D827850435BBC31C563 /* MainView.swift in Sources */,
 				D3FB132E0A0155BDC9D34A10 /* OnboardingFlow.swift in Sources */,
+				D311D355AC27C77C0F3EDAE1 /* ParentheseActivity.swift in Sources */,
+				69C2AB6E3FFA34069AB193BE /* ParentheseAttributes.swift in Sources */,
 				12B00A60534AFBBCA9E1F86B /* Pass.swift in Sources */,
 				9420B08D980F5B9AF10B739B /* PassModel.swift in Sources */,
 				BA9E36B506DF80EF9618EFBC /* PassSheet.swift in Sources */,
 				B28C4379320F215FD06BD2F2 /* PassToken.swift in Sources */,
 				ED5FE77E85440F99EA6F3B13 /* PaywallView.swift in Sources */,
 				C9264B7E8C30BEAD850AE050 /* Reminder.swift in Sources */,
+				C50C62A19E68C5E4088E1448 /* ReviewAsk.swift in Sources */,
 				C6C174523400F45178F14F37 /* Rules.swift in Sources */,
+				1F9BD2F62D7433EE9F9A7456 /* RulesExport.swift in Sources */,
 				BD05C488DFBB68E14EEEE8C7 /* SettingsView.swift in Sources */,
+				E8BDBC486DE5E89491F614A4 /* ShareItems.swift in Sources */,
 				F04F9A769F9E19BB14C869D9 /* SharedStorage.swift in Sources */,
 				7FF6CA506A45252A89A754FA /* Store.swift in Sources */,
+				8D4689F0ED78E11DEDDD9694 /* Telemetry.swift in Sources */,
 				3AF6B22C5508BA2B969070BA /* Theme.swift in Sources */,
 				8B62DA11C01435087DD3A389 /* TimeKeeperApp.swift in Sources */,
 				8E7330C6600F755A4B3DF366 /* TokenModel.swift in Sources */,
 				6E8EABDBD324D8067B7E6AA7 /* TokenRig.swift in Sources */,
 				CBBF18994888FC4118E54A97 /* TokenScene.swift in Sources */,
+				42B1C7ED049EE3B4423E7488 /* Watch.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -513,6 +721,11 @@
 			isa = PBXTargetDependency;
 			target = 5A1353134019A1648C35E4CC /* TimeKeeperShieldAction */;
 			targetProxy = 7DF60FD4EAD57C8F6BF80287 /* PBXContainerItemProxy */;
+		};
+		1F79283923B06571EF6CD061 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EC2078B8E0A85BD2BA3B67A1 /* TimeKeeperWidgets */;
+			targetProxy = CA0BBE9F485AAEA80A8BBF26 /* PBXContainerItemProxy */;
 		};
 		C5E1C4EF0ED8CE333DAAB32B /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -544,6 +757,22 @@
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_ROOT)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2EB21EFC515B610E56A51D1C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TimeKeeperWidgets/TimeKeeperWidgets.entitlements;
+				INFOPLIST_FILE = TimeKeeperWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_ROOT).widgets";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -714,6 +943,24 @@
 			};
 			name = Release;
 		};
+		C1FF993B6BA6348485DAD0ED /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TimeKeeperWidgets/TimeKeeperWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				INFOPLIST_FILE = TimeKeeperWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_ROOT).widgets";
+				PROVISIONING_PROFILE_SPECIFIER = "Time Keeper Widgets App Store";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		CF3C7F768273933AD6979F29 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -839,6 +1086,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		13BE350D164ED3C3763759B6 /* Build configuration list for PBXNativeTarget "TimeKeeperWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2EB21EFC515B610E56A51D1C /* Debug */,
+				C1FF993B6BA6348485DAD0ED /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		2DBD63DDFB0735C83518BB4A /* Build configuration list for PBXNativeTarget "TimeKeeperShieldConfig" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -894,6 +1150,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AA9822B0F76863C12F0576E5 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/PostHog/posthog-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 3.97.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C19A0E72CAFD494C71D9C010 /* PostHog */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA9822B0F76863C12F0576E5 /* XCRemoteSwiftPackageReference "posthog-ios" */;
+			productName = PostHog;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = B27710043117EDC34437D683 /* Project object */;
 }

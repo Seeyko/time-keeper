@@ -95,7 +95,7 @@ Sans compte et sans pub. Sur l'App Store : **7 jours d'essai**, puis **19,99 €
 ## Confidentialité
 
 - **Tes apps, tes sites et ton temps restent sur ton iPhone.** Apple ne les montre à Time Keeper que sous forme de jetons anonymes, et rien de tout ça n'est envoyé.
-- **Statistiques anonymes** pour améliorer l'app : les écrans de l'onboarding vus, le paywall, l'offre choisie, les achats et essais, et les avis que tu envoies toi-même. Hébergées dans l'UE par PostHog, adresse IP jetée, identifiant aléatoire, sans nom.
+- **Statistiques anonymes** pour améliorer l'app : les écrans de l'onboarding vus, le paywall, l'offre choisie, les achats et essais, les plantages, et les avis que tu envoies toi-même. Hébergées dans l'UE par PostHog, adresse IP jetée, identifiant aléatoire, sans nom.
 - **Un interrupteur** « Statistiques anonymes » dans les réglages coupe tout.
 
 Le détail : [`PRIVACY.md`](PRIVACY.md).

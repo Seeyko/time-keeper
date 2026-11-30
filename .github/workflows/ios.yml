@@ -103,6 +103,22 @@ jobs:
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             archive
+      - name: Symboles des crashs vers PostHog
+        continue-on-error: true
+        env:
+          POSTHOG_CLI_API_KEY: ${{ secrets.POSTHOG_CLI_API_KEY }}
+          POSTHOG_CLI_PROJECT_ID: "362254"
+          POSTHOG_CLI_HOST: https://eu.posthog.com
+        run: |
+          if [ -z "$POSTHOG_CLI_API_KEY" ]; then echo "Pas de clé POSTHOG_CLI_API_KEY : symboles non envoyés."; exit 0; fi
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print :ApplicationProperties:CFBundleShortVersionString" "$RUNNER_TEMP/TimeKeeper.xcarchive/Info.plist")
+          npx --yes @posthog/cli@0.20.0 dsym upload \
+            --directory "$RUNNER_TEMP/TimeKeeper.xcarchive/dSYMs" \
+            --main-dsym TimeKeeper.app.dSYM \
+            --release-name com.seeyko.timekeeper \
+            --release-version "$VERSION" \
+            --build "$BUILD_NUMBER" \
+            --skip-on-conflict
       - name: Envoi sur TestFlight
         working-directory: ios
         run: |

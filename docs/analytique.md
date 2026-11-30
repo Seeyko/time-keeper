@@ -2,7 +2,16 @@
 
 Organisation PostHog « Time Keeper », projet « Time Keeper iOS » (id 362254), hébergé en UE : https://eu.posthog.com/project/362254
 
-Code : `ios/Shared/Telemetry.swift` (file d'attente, envoi), `ios/TimeKeeper/Analytics.swift` (app). La clé `phc_…` est publique par nature. Pas de SDK : l'app envoie elle-même chaque événement, rien n'est capturé automatiquement.
+Code : `ios/Shared/Telemetry.swift` (file d'attente, envoi), `ios/TimeKeeper/Analytics.swift` (app), `ios/TimeKeeper/Crashes.swift` (plantages et gels). La clé `phc_…` est publique par nature. L'app envoie elle-même chaque événement d'usage. Le SDK PostHog (`posthog-ios`, version fixée dans `ios/project.yml`) ne sert qu'aux plantages : tout le reste (écrans, cycle de vie, feature flags, enquêtes, replay, push, clics) y est coupé.
+
+## Plantages et gels (depuis le 30 novembre 2026)
+- **Plantages de l'app** : le SDK PostHog (PLCrashReporter) les garde sur le disque et les envoie au lancement suivant, en `$exception` de niveau `fatal`. Rien n'est capturé quand le débogueur Xcode est branché.
+- **Gels** (l'app ne répond plus) : MetricKit les livre au plus une fois par jour. `Crashes.swift` les envoie en `$exception` de type `AppHang`, niveau `warning`, avec `hang_seconds` et la pile du fil bloqué (`binaire + décalage`).
+- **Extensions** (Monitor, écran de blocage) : pas de SDK, Apple leur laisse trop peu de mémoire. Leurs plantages restent dans App Store Connect (Xcode, Organizer, Crashes).
+- **Interrupteur** : « Statistiques anonymes » coupé, le SDK est mis en opt-out et son identifiant effacé. `-demo`, `-onboarding` et `-paywall` ne démarrent pas le SDK.
+- **Réglage PostHog** : « Exception autocapture » doit être actif dans les réglages du projet (Error tracking), sinon le SDK ne s'arme pas.
+- **Symboles** : le job TestFlight envoie les dSYM de l'archive avec `posthog-cli` quand le secret `POSTHOG_CLI_API_KEY` existe (clé personnelle, droits « error tracking write » et « organization read »). Sans lui, les piles restent en adresses. Les gels MetricKit ne sont pas symbolisés : `atos -o TimeKeeper.app.dSYM/Contents/Resources/DWARF/TimeKeeper -l 0x100000000 <0x100000000 + décalage>` les lit.
+- À vérifier sur un vrai iPhone : forcer un plantage sans débogueur, relancer, l'erreur arrive dans Error tracking.
 
 L'app et l'extension Monitor écrivent dans une file commune de l'App Group (300 événements au plus). L'extension tente l'envoi tout de suite (5 s au plus, après le blocage), l'app renvoie ce qui reste à chaque ouverture. Chaque événement a un `uuid`, PostHog écarte les doublons.
 
@@ -56,4 +65,5 @@ iOS ne donne jamais à l'app le temps d'écran réel. Seule l'extension de rappo
 | `pass_airlock_started` / `pass_airlock_cancelled` | le sas de 30 s démarre ou est annulé | `stock` ; `seconds_left` |
 | `pass_opened` | une parenthèse s'ouvre | `stock_after`, `hour`, `used_minutes_min`, propriétés de la limite ; personne : `parentheses_stock` |
 | `pass_earned` | une parenthèse est gagnée (tous les 14 jours) | `stock` ; personne : `parentheses_stock` |
+| `$exception` | plantage (SDK, au lancement suivant) ou gel (MetricKit) | `$exception_list`, `$exception_level` (`fatal` ou `warning`), `hang_seconds` pour un gel, `canal`, `version_app` |
 | `survey sent` | « Ton avis » envoyé, même statistiques coupées (identifiant neuf alors) | enquête « Ton avis » |
